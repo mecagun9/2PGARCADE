@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>퍼즐 데모</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #2d1b69;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #FFD700;
+        }
+        .puzzle-container {
+            background: #1a0f3d;
+            padding: 20px;
+            border-radius: 12px;
+            border: 3px solid #FFD700;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            grid-template-rows: repeat(4, 80px);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        .tile {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #fff;
+        }
+        .tile:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        .tile.empty {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+        .info {
+            text-align: center;
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        .moves {
+            font-size: 18px;
+            color: #FFD700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .btn {
+            background: #FFD700;
+            color: #2d1b69;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #ffd900;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧩 퍼즐 데모</h1>
+    <div class="puzzle-container">
+        <div class="moves">이동 횟수: <span id="moves">0</span></div>
+        <div class="grid" id="grid"></div>
+        <button class="btn" onclick="shuffle()">섞기</button>
+    </div>
+    <div class="info">타일을 클릭하여 빈 칸으로 이동하세요 | 샘플 게임입니다</div>
+
+    <script>
+        const gridEl = document.getElementById('grid');
+        const movesEl = document.getElementById('moves');
+        let moves = 0;
+        let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
+
+        function render() {
+            gridEl.innerHTML = '';
+            tiles.forEach((num, idx) => {
+                const tile = document.createElement('div');
+                tile.className = num === 0 ? 'tile empty' : 'tile';
+                tile.textContent = num === 0 ? '' : num;
+                tile.onclick = () => moveTile(idx);
+                gridEl.appendChild(tile);
+            });
+        }
+
+        function moveTile(idx) {
+            const emptyIdx = tiles.indexOf(0);
+            const row = Math.floor(idx / 4);
+            const col = idx % 4;
+            const emptyRow = Math.floor(emptyIdx / 4);
+            const emptyCol = emptyIdx % 4;
+
+            const isAdjacent = 
+                (row === emptyRow && Math.abs(col - emptyCol) === 1) ||
+                (col === emptyCol && Math.abs(row - emptyRow) === 1);
+
+            if (isAdjacent) {
+                [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+                moves++;
+                movesEl.textContent = moves;
+                render();
+                checkWin();
+            }
+        }
+
+        function shuffle() {
+            for (let i = 0; i < 200; i++) {
+                const emptyIdx = tiles.indexOf(0);
+                const neighbors = getNeighbors(emptyIdx);
+                const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+                [tiles[emptyIdx], tiles[randomNeighbor]] = [tiles[randomNeighbor], tiles[emptyIdx]];
+            }
+            moves = 0;
+            movesEl.textContent = moves;
+            render();
+        }
+
+        function getNeighbors(idx) {
+            const neighbors = [];
+            const row = Math.floor(idx / 4);
+            const col = idx % 4;
+            if (row > 0) neighbors.push(idx - 4);
+            if (row < 3) neighbors.push(idx + 4);
+            if (col > 0) neighbors.push(idx - 1);
+            if (col < 3) neighbors.push(idx + 1);
+            return neighbors;
+        }
+
+        function checkWin() {
+            const isSolved = tiles.every((num, idx) => idx === 15 ? num === 0 : num === idx + 1);
+            if (isSolved) {
+                setTimeout(() => {
+                    alert(`🎉 완료! ${moves}번 만에 성공했습니다!`);
+                }, 300);
+            }
+        }
+
+        render();
+        shuffle();
+    </script>
+</body>
+</html>

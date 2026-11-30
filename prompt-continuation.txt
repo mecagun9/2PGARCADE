@@ -1,0 +1,10 @@
+사용자 요청이 매우 큽니다. 시안 C의 전체 JavaScript (약 20KB)를 games.json fetch로 변환하여 games.html에 인라인으로 포함하거나, 별도 JS 파일로 분리해야 합니다.
+
+다음 응답에서:
+1. 시안 C JavaScript를 games.json fetch 기반으로 변환
+2. 실제 iframe 로드 구현
+3. 테스트 및 스크린샷
+4. 커밋/푸시
+5. README 갱신
+
+을 완료하겠습니다.

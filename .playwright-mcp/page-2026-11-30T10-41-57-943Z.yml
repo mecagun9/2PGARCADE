@@ -1,0 +1,124 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "2P 게임 아케이드" [ref=e4] [cursor=pointer]:
+        - /url: index.html
+        - generic [ref=e5]: 2P
+        - text: 게임 아케이드
+      - navigation [ref=e6]:
+        - link "행사 소개" [ref=e7] [cursor=pointer]:
+          - /url: index.html
+        - link "2025년" [ref=e8] [cursor=pointer]:
+          - /url: 2025.html
+        - link "2024년" [ref=e9] [cursor=pointer]:
+          - /url: 2024.html
+        - link "게임 아카이브" [ref=e10] [cursor=pointer]:
+          - /url: games.html
+        - link "공모전" [ref=e11] [cursor=pointer]:
+          - /url: contest-144mb.html
+        - link "📷 인스타그램" [ref=e12] [cursor=pointer]:
+          - /url: https://www.instagram.com/2pgamearcade
+        - link "ABOUT" [ref=e13] [cursor=pointer]:
+          - /url: about.html
+  - generic [ref=e14]:
+    - text: ▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼
+    - heading "◄ GAME ARCHIVE ►" [level=1] [ref=e15]
+    - paragraph [ref=e16]: "[ INSERT COIN TO START ]"
+    - paragraph [ref=e17]: 2P 게임 아케이드에서 출품된 게임들을 브라우저에서 직접 플레이하거나 다운로드하세요!
+  - generic [ref=e18]:
+    - button "전체" [ref=e19] [cursor=pointer]
+    - button "🎮 웹 게임" [ref=e20] [cursor=pointer]
+    - button "💾 Windows" [ref=e21] [cursor=pointer]
+    - button "2025년" [ref=e22] [cursor=pointer]
+    - button "데모" [ref=e23] [cursor=pointer]
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e27]: 🎮 바로 플레이
+      - img "바운스 데모 (웹)" [ref=e28]
+      - generic [ref=e29]:
+        - heading "바운스 데모 (웹)" [level=3] [ref=e30]
+        - generic [ref=e31]: 샘플 · 데모 2025
+        - paragraph [ref=e32]: 브라우저에서 바로 플레이할 수 있는 HTML5 게임 데모입니다.
+        - generic [ref=e33]:
+          - generic [ref=e34]: 액션
+          - generic [ref=e35]: 데모
+          - generic [ref=e36]: 웹
+        - button "INSERT COIN 🎮 플레이" [active] [ref=e38] [cursor=pointer]
+    - generic [ref=e39]:
+      - generic [ref=e40]: 🎮 바로 플레이
+      - img "퍼즐 데모 (웹)" [ref=e41]
+      - generic [ref=e42]:
+        - heading "퍼즐 데모 (웹)" [level=3] [ref=e43]
+        - generic [ref=e44]: 샘플 · 데모 2025
+        - paragraph [ref=e45]: 브라우저에서 바로 플레이할 수 있는 HTML5 퍼즐 게임입니다.
+        - generic [ref=e46]:
+          - generic [ref=e47]: 퍼즐
+          - generic [ref=e48]: 데모
+          - generic [ref=e49]: 웹
+        - button "INSERT COIN 🎮 플레이" [ref=e51] [cursor=pointer]
+    - generic [ref=e52]:
+      - generic [ref=e53]: 💾 다운로드
+      - img "샘플 Windows 게임" [ref=e54]
+      - generic [ref=e55]:
+        - heading "샘플 Windows 게임" [level=3] [ref=e56]
+        - generic [ref=e57]: 샘플 · 데모 2025
+        - paragraph [ref=e58]: Windows용 실행 파일 게임입니다. 다운로드 후 압축을 풀고 .exe 파일을 실행하세요.
+        - generic [ref=e59]:
+          - generic [ref=e60]: 액션
+          - generic [ref=e61]: 데모
+          - generic [ref=e62]: Windows
+        - link "INSERT COIN 💾 Windows 다운로드 (45MB)" [ref=e64] [cursor=pointer]:
+          - /url: https://github.com/owner/repo/releases/download/v1.0/sample-game.zip
+    - generic [ref=e65]:
+      - generic [ref=e66]: 🎮💾 웹+다운
+      - img "하이브리드 데모" [ref=e67]
+      - generic [ref=e68]:
+        - heading "하이브리드 데모" [level=3] [ref=e69]
+        - generic [ref=e70]: 샘플 · 데모 2025
+        - paragraph [ref=e71]: 웹 버전과 Windows 다운로드 버전 모두 제공하는 게임입니다.
+        - generic [ref=e72]:
+          - generic [ref=e73]: 액션
+          - generic [ref=e74]: 데모
+          - generic [ref=e75]: 웹
+          - generic [ref=e76]: Windows
+        - generic [ref=e77]:
+          - button "INSERT COIN 🎮 플레이" [ref=e78] [cursor=pointer]
+          - link "INSERT COIN 💾 Windows 다운로드 (80MB)" [ref=e79] [cursor=pointer]:
+            - /url: https://example.com/game.zip
+  - generic [ref=e103]:
+    - generic [ref=e104]:
+      - heading "바운스 데모 (웹)" [level=2] [ref=e105]
+      - generic [ref=e106]:
+        - button "⛶" [ref=e107] [cursor=pointer]
+        - button "✕" [ref=e108] [cursor=pointer]
+    - iframe [ref=e110]:
+      - generic [ref=f1e1]:
+        - heading "🎮 바운스 데모" [level=1] [ref=f1e2]
+        - generic [ref=f1e4]: "점수: 0"
+        - generic [ref=f1e5]: ← → 키로 패들을 움직이세요 | 샘플 게임입니다
+  - contentinfo [ref=e80]:
+    - generic [ref=e81]:
+      - generic [ref=e82]:
+        - generic [ref=e83]: 2P 게임 아케이드
+        - paragraph [ref=e84]: 함께 플레이하는 즐거움, 협력과 경쟁이 만드는 새로운 경험
+      - generic [ref=e85]:
+        - heading "링크" [level=4] [ref=e86]
+        - list [ref=e87]:
+          - listitem [ref=e88]:
+            - link "행사 소개" [ref=e89] [cursor=pointer]:
+              - /url: index.html
+          - listitem [ref=e90]:
+            - link "게임 아카이브" [ref=e91] [cursor=pointer]:
+              - /url: games.html
+          - listitem [ref=e92]:
+            - link "공모전" [ref=e93] [cursor=pointer]:
+              - /url: contest-144mb.html
+      - generic [ref=e94]:
+        - heading "소셜" [level=4] [ref=e95]
+        - list [ref=e96]:
+          - listitem [ref=e97]:
+            - link "인스타그램" [ref=e98] [cursor=pointer]:
+              - /url: https://www.instagram.com/2pgamearcade
+    - generic [ref=e99]:
+      - generic [ref=e100]: © 2025 2P 게임 아케이드
+      - generic [ref=e101]: made by mecagun / ji soo
