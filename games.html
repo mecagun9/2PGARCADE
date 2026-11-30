@@ -2,12 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport"="width=device-width, initial-scale=1">
-<title>게임 아카이브 - 2P 게임 아케이드</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.44MB 아케이드 시안 C</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
 <style>
 /* VOICE 놀이: 손으로 만든 작은 방 하나를 들여다보는 기분
    IDEA 아이소메트릭 픽셀 디오라마 — 공모전 작업실 한 칸, 출품작은 그 방에서 나온 디스켓
@@ -36,6 +35,13 @@ h1,h2,h3{font-family:"Do Hyeon",sans-serif;font-weight:400;letter-spacing:-.01em
 .btn:active{transform:translateY(3px);box-shadow:0 -3px 0 0 #2b1a2e,0 3px 0 0 #2b1a2e,-3px 0 0 0 #2b1a2e,3px 0 0 0 #2b1a2e,inset 0 -2px 0 0 rgba(0,0,0,.25)}
 .btn.b{background:var(--blu);color:#14243a}
 .btn.y{background:var(--mus);color:#2b1a2e}
+nav{position:sticky;top:0;z-index:30;background:var(--sky);color:#f5e9df;padding:10px max(5vw,16px);border-bottom:4px solid #120a17}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Do Hyeon",sans-serif;font-size:22px;text-decoration:none}
+.logo canvas{width:28px;height:30px}
+nav .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:8px 12px;font-size:15px}
+nav .links a:hover{background:rgba(255,255,255,.1)}
 .hero{position:relative;background:var(--sky);color:#f5e9df;overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
 #skyc{position:absolute;inset:0;width:100%;height:100%}
 .hgrid{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(20px,3vw,48px);align-items:center}
@@ -140,26 +146,14 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;font-size:15px;transition:.25s;z-index:50;width:max-content;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hcopy{display:contents}.hero h1{order:1}.hero p{order:2}.dio{order:3;margin:8px 0 18px}.hs{order:4}.hstats{order:5}.about{grid-template-columns:minmax(0,1fr)}.db{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.fg{display:grid;gap:4px}.rd{grid-template-columns:7em minmax(0,1fr) 2em}#dlg,#pl{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh}.win{max-height:100dvh;height:100dvh}.db{padding:16px}.hs .btn{flex:none}}
+@media (max-width:600px){nav .links{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.fg{display:grid;gap:4px}.rd{grid-template-columns:7em minmax(0,1fr) 2em}#dlg,#pl{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh}.win{max-height:100dvh;height:100dvh}.db{padding:16px}.hs .btn{flex:none}}
 </style>
 </head>
 <body>
-<!-- 2P 아케이드 nav 유지 -->
-<nav class="top-nav">
+<nav>
   <div class="wrap">
-    <a class="brand" href="index.html">
-      <span class="badge-2p">2P</span>
-      게임 아케이드
-    </a>
-    <nav class="primary">
-      <a href="index.html">행사 소개</a>
-      <a href="2025.html">2025년</a>
-      <a href="2024.html">2024년</a>
-      <a href="games.html" class="active">게임 아카이브</a>
-      <a href="contest-144mb.html">공모전</a>
-      <a href="https://www.instagram.com/2pgamearcade" target="_blank">📷 인스타그램</a>
-      <a href="about.html">ABOUT</a>
-    </nav>
+    <a class="logo" href="#top"><canvas id="logo" width="40" height="42" aria-hidden="true"></canvas>1.44MB 아케이드</a>
+    <div class="links"><a href="#about">공모전 소개</a><a href="#album">출품작 앨범</a><a href="#foot">문의</a></div>
   </div>
 </nav>
 
@@ -167,10 +161,10 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
   <canvas id="skyc" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div class="hcopy">
-      <h1>플로피 한 장에 담은<br><em>2인용 게임</em> 아카이브</h1>
+      <h1>플로피 한 장에 담은<br><em>2인용 게임</em> 100개</h1>
       <p>1.44MB 공모전에 출품된 게임을 한 방에 모았어요. 친구와 키보드 하나를 나눠 쓰는 게임들이에요. 웹에서 바로 하거나 내려받아 즐겨 보세요.</p>
       <form class="hs" id="hs"><input id="hq" type="search" placeholder="게임 이름이나 팀 이름" aria-label="출품작 검색"><button class="btn">찾기</button></form>
-      <div class="hstats"><div><b id="totalCount">...</b><span>출품작</span></div><div><b>1.44MB</b><span>용량 제한</span></div><div><b>2P</b><span>둘이서 함께</span></div></div>
+      <div class="hstats"><div><b>100</b><span>출품작</span></div><div><b>1.44MB</b><span>용량 제한</span></div><div><b>2P</b><span>둘이서 함께</span></div></div>
     </div>
     <div class="dio" id="dio" role="img" aria-label="햇살이 드는 작은 방. 책상 위 CRT 모니터에서 2인용 탁구 게임이 돌아가고, 바닥에는 디스켓이 쌓여 있고, 방 밖으로 디스켓 몇 장이 떠 있다">
       <div class="ly base" data-f="3"><canvas id="L0" width="340" height="236"></canvas></div>
@@ -195,7 +189,7 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
     <div class="pbox rounds">
       <h3>회차별 출품작</h3>
       <div id="rounds"></div>
-      <p class="note">실제 사이트에서는 공모전 회차별 출품 수가 표시됩니다.</p>
+      <p class="note">회차 이름과 출품 수는 시안을 위한 예시예요.</p>
     </div>
   </div>
 </section>
@@ -203,7 +197,7 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 <section class="band album" id="album">
   <div class="wrap">
     <div class="ahead">
-      <div><h2>출품작 앨범</h2><span class="tag">샘플 포함</span></div>
+      <div><h2>출품작 앨범</h2><span class="tag">샘플 12개</span><span class="hint">실제 사이트에는 출품작 100개가 들어가요. 게임과 팀은 모두 예시예요.</span></div>
     </div>
     <div class="pbox tools">
       <div class="srow">
@@ -222,8 +216,8 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 
 <footer class="band" id="foot">
   <div class="wrap">
-    <div><b>2P 게임 아케이드</b><br>함께 플레이하는 즐거움, 협력과 경쟁이 만드는 새로운 경험</div>
-    <div>© 2025 2P 게임 아케이드<br>made by mecagun / ji soo</div>
+    <div><b>1.44MB 아케이드</b><br>1.44MB 공모전 출품작 보관소 · GitHub Pages로 운영</div>
+    <div>문의 hello@example.com<br><span style="font-size:13px">시안 C · 방과 후 작업실 — 게임, 팀, 연락처는 예시예요.</span></div>
   </div>
 </footer>
 
@@ -233,10 +227,23 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 
 <script>
 {
-/* ---------- 데이터 (games.json에서 로드) ---------- */
+/* ---------- 데이터 (샘플) ---------- */
 const FULL=1474560,HALF=737280;
-const CON={c1:{n:'제1회 1.44MB 공모전',s:'제1회',y:'2023',lim:FULL,cnt:0,col:'#ff5b3a'},c2:{n:'제2회 1.44MB 공모전',s:'제2회',y:'2024',lim:FULL,cnt:0,col:'#49b6ff'},c3:{n:'제3회 1.44MB 공모전',s:'제3회',y:'2025',lim:FULL,cnt:0,col:'#ffc23d'},m:{n:'720KB 번외전',s:'720KB 번외전',y:'2023–25',lim:HALF,cnt:0,col:'#5fd3a8'}};
-let G=[];
+const CON={c1:{n:'제1회 1.44MB 공모전',s:'제1회',y:'2023',lim:FULL,cnt:34,col:'#ff5b3a'},c2:{n:'제2회 1.44MB 공모전',s:'제2회',y:'2024',lim:FULL,cnt:31,col:'#49b6ff'},c3:{n:'제3회 1.44MB 공모전',s:'제3회',y:'2025',lim:FULL,cnt:29,col:'#ffc23d'},m:{n:'720KB 번외전',s:'720KB 번외전',y:'2023–25',lim:HALF,cnt:6,col:'#5fd3a8'}};
+const G=[
+ {id:'tug',t:'줄다리기 왕',team:'팀 고무줄',y:2023,c:'c1',g:'스포츠',b:1174520,web:0,exe:1,col:'#ff5b3a',bg:'#ffe2b8',d:'버튼을 번갈아 연타해 밧줄을 끌어오는 게임이에요. 마지막 10초에는 바람이 불어요.',k1:'A·D 번갈아 연타',k2:'←·→ 번갈아 연타'},
+ {id:'tank',t:'두 개의 탱크',team:'스튜디오 8비트밥',y:2023,c:'c1',g:'슈팅',b:1003904,web:1,exe:1,col:'#3b2440',bg:'#cfe6c4',d:'부서지는 벽돌 미로에서 포탄을 튕겨 상대 탱크를 맞혀요. 맵이 매판 새로 만들어져요.',k1:'WASD 이동 · F 발사',k2:'방향키 이동 · L 발사'},
+ {id:'jelly',t:'젤리 레이스',team:'말랑공방',y:2023,c:'m',g:'레이싱',b:716800,web:1,exe:0,col:'#5fd3a8',bg:'#fff0c8',d:'출렁이는 젤리 자동차로 좁은 코스를 달려요. 부딪히면 차가 늘어나요.',k1:'W 가속 · A·D 조향',k2:'↑ 가속 · ←·→ 조향'},
+ {id:'light',t:'등대지기 둘',team:'밤바다',y:2024,c:'c2',g:'협동',b:1413120,web:0,exe:1,col:'#49b6ff',bg:'#28406a',dark:1,d:'한 명은 불빛을 돌리고 한 명은 배를 끌어요. 폭풍이 오기 전에 배 다섯 척을 들여와야 해요.',k1:'A·D 불빛 회전',k2:'방향키로 배 끌기'},
+ {id:'ssireum',t:'픽셀 씨름',team:'모래판',y:2024,c:'c2',g:'대전',b:1468006,web:0,exe:1,col:'#ff5b3a',bg:'#f6d9a8',d:'샅바를 잡는 타이밍과 기술 셋만으로 겨루는 씨름이에요. 용량 제한까지 6KB 남았어요.',k1:'A·D 밀기 · F 기술',k2:'←·→ 밀기 · L 기술'},
+ {id:'block',t:'블록 나눠먹기',team:'두부와 김치',y:2024,c:'m',g:'퍼즐',b:675840,web:1,exe:0,col:'#ffc23d',bg:'#fff4dc',d:'한 판을 둘이 나눠 써요. 내 줄을 지우면 상대 쪽에 블록이 올라가요.',k1:'WASD 이동·회전',k2:'방향키 이동·회전'},
+ {id:'peng',t:'펭귄 배구',team:'얼음팀',y:2024,c:'c2',g:'스포츠',b:1101824,web:1,exe:1,col:'#22202a',bg:'#d8f0fb',d:'미끄러운 얼음 위에서 배구를 해요. 점프 타이밍이 늦으면 그대로 미끄러져요.',k1:'A·D 이동 · W 점프',k2:'←·→ 이동 · ↑ 점프'},
+ {id:'cat',t:'고양이 술래잡기',team:'냥냥펀치',y:2025,c:'c3',g:'대전',b:1352704,web:0,exe:1,col:'#49b6ff',bg:'#fbdcd2',d:'술래 고양이가 다른 고양이를 잡으면 역할이 바뀌어요. 60초 동안 오래 도망친 쪽이 이겨요.',k1:'WASD 이동 · F 숨기',k2:'방향키 이동 · L 숨기'},
+ {id:'post',t:'우주 택배',team:'궤도상회',y:2025,c:'c3',g:'협동',b:1466560,web:0,exe:1,col:'#3b2440',bg:'#1f1a3e',dark:1,d:'한 명은 우주선을 몰고, 한 명은 로봇 팔로 상자를 집어 행성에 배달해요.',k1:'WASD 조종',k2:'방향키 로봇 팔 · L 집기'},
+ {id:'mirror',t:'거울 미로',team:'반사광',y:2025,c:'c3',g:'퍼즐',b:954368,web:1,exe:0,col:'#5fd3a8',bg:'#dff4ea',d:'두 사람이 서로 좌우가 뒤집힌 미로를 동시에 빠져나가요. 한쪽이 막히면 다른 쪽도 멈춰요.',k1:'WASD 이동',k2:'방향키 이동'},
+ {id:'plane',t:'종이비행기 결투',team:'A4클럽',y:2025,c:'m',g:'슈팅',b:727040,web:0,exe:1,col:'#f4efe6',bg:'#cfe8ff',d:'교실 창문 사이로 종이비행기를 날려 상대 비행기를 떨어뜨려요.',k1:'W·S 고도 · F 발사',k2:'↑·↓ 고도 · L 발사'},
+ {id:'kart',t:'바나나 카트',team:'노랑노랑',y:2025,c:'c3',g:'레이싱',b:1394688,web:0,exe:1,col:'#ffc23d',bg:'#ffeeb0',d:'바나나 껍질을 깔고 피하며 세 바퀴를 도는 카트 레이스예요. 화면을 위아래로 나눠 달려요.',k1:'W 가속 · A·D 조향 · F 바나나',k2:'↑ 가속 · ←·→ 조향 · L 바나나'}
+];
 const YEARS=['전체','2025','2024','2023'],CS=['전체','c1','c2','c3','m'],GEN=['전체','대전','협동','스포츠','레이싱','퍼즐','슈팅'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -247,33 +254,15 @@ const hex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).p
 const mul=(a,k)=>a.map(v=>v*k);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- games.json 로드 ---------- */
-async function loadGames(){
-  try{
-    const r=await fetch('games.json');
-    const data=await r.json();
-    G=data.map(g=>({
-      id:g.id,t:g.title,team:g.team,y:g.year,c:g.contest,g:g.genre,b:g.bytes,
-      web:g.playType==='web'||g.playType==='both'?1:0,
-      exe:g.playType==='download'||g.playType==='both'?1:0,
-      webPath:g.webPath||'',downloadUrl:g.downloadUrl||'',downloadSize:g.downloadSize||'',
-      col:g.color,bg:g.bg,d:g.description,k1:g.keys1||'',k2:g.keys2||'',dark:g.dark||0
-    }));
-    Object.values(CON).forEach(c=>c.cnt=G.filter(g=>g.c===c.s.match(/^[cm]\d?/)?.[0]||g.c).length);
-    $('#totalCount').textContent=G.length;
-    render();fromHash();
-  }catch(e){console.error('게임 로드 실패:',e)}
-}
-
 /* ---------- 3x5 픽셀 글꼴 ---------- */
 const FONT={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111','.':'000000000000010','M':'101111111101101','B':'110101110101110','P':'111101111100100','K':'101101110101101'};
 const glyph=(ch,c,r)=>{const f=FONT[ch];return f?f[r*3+c]==='1':false};
-const textHit=(str,u,v)=>{const i=Math.floor(u/4),c=Math.floor(u)%4;if(i<0||i>=str.length||c>2||v<0||v>=5)return false;return glyph(str[i],c,Math.floor(v))};
+const textHit=(str,u,v)=>{/* u: 0.. from left, v: 0.. from top */const i=Math.floor(u/4),c=Math.floor(u)%4;if(i<0||i>=str.length||c>2||v<0||v>=5)return false;return glyph(str[i],c,Math.floor(v))};
 
 /* ---------- 아이소메트릭 픽셀 렌더러 ---------- */
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16);
 let OX=170,OY=112;const RW=340,RH=236;
-const LDIR=[-1,.4,.4];
+const LDIR=[-1,.4,.4];               // 빛을 향하는 방향(창문 쪽)
 const SUN=[1.0,.74,.46],AMB=[.5,.46,.6],GLO=[.55,.82,1.0],SCR=[46,31,57.5];
 let OCC=[];
 function hit(b,p,smax){let t0=.08,t1=smax;const mn=[b.x,b.y,b.z],mx=[b.x+b.w,b.y+b.d,b.z+b.h];for(let a=0;a<3;a++){if(!LDIR[a]){if(p[a]<mn[a]||p[a]>mx[a])return false;continue}let u=(mn[a]-p[a])/LDIR[a],v=(mx[a]-p[a])/LDIR[a];if(u>v)[u,v]=[v,u];t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>t1)return false}return true}
@@ -408,15 +397,15 @@ paint('L0',[...back,...shelfDisks]);
 paint('L1',mid,scrPix);
 paint('L2',front);
 
-/* 떠 있는 디스켓 */
+/* 떠 있는 디스켓: 각자 작은 캔버스 */
 const FL=[{l:2,t:30,c:'#49b6ff',d:0},{l:84,t:8,c:'#ffc23d',d:-1.2},{l:86,t:64,c:'#ff5b3a',d:-2.4},{l:10,t:76,c:'#5fd3a8',d:-.6}];
 const flBox=document.getElementById('floats');
 for(const f of FL){const w=document.createElement('div');w.className='flt';w.style.left=f.l+'%';w.style.top=f.t+'%';const cv=document.createElement('canvas');cv.width=34;cv.height=24;cv.style.animationDelay=f.d+'s';w.appendChild(cv);flBox.appendChild(w);
   const keep=[OX,OY];OX=17;OY=4;const ctx=cv.getContext('2d'),im=ctx.createImageData(34,24);
   const save=RW;drawFloat(im.data,B(0,0,0,16,16,2.4,floppy(f.c),{float:1}));ctx.putImageData(im,0,0);[OX,OY]=keep}
-function drawFloat(buf,b){const tmp=new Uint8ClampedArray(RW*RH*4);drawBox(tmp,b,[]);for(let y=0;y<24;y++)for(let x=0;x<34;x++){const s=(y*RW+x)*4,d=(y*34+x)*4;for(let k=0;k<4;k++)buf[d+k]=tmp[s+k]}}
+function drawFloat(buf,b){/* 34x24 버퍼에 그리기 */const tmp=new Uint8ClampedArray(RW*RH*4);drawBox(tmp,b,[]);for(let y=0;y<24;y++)for(let x=0;x<34;x++){const s=(y*RW+x)*4,d=(y*34+x)*4;for(let k=0;k<4;k++)buf[d+k]=tmp[s+k]}}
 
-/* 모니터 화면: 2P 탁구 */
+/* 모니터 화면: 2P 탁구가 실제로 돈다 */
 const SC=document.getElementById('LS').getContext('2d'),SIM=SC.createImageData(RW,RH);
 const sg={bu:12,bv:9,vu:.9,vv:.55,a:9,b:9,s1:3,s2:2};
 function scrColor(u,v){
@@ -437,7 +426,7 @@ function tickScreen(){
 tickScreen();
 if(!RM)setInterval(tickScreen,90);
 
-/* 하늘 배경 */
+/* 하늘 배경: 디더링 그라데이션 + 별 */
 function sky(){const cv=$('#skyc'),W=Math.ceil(cv.clientWidth/4),H=Math.ceil(cv.clientHeight/4);if(!W||!H)return;cv.width=W;cv.height=H;const x=cv.getContext('2d'),im=x.createImageData(W,H),d=im.data;
   const cols=[[43,26,54],[58,32,66],[86,42,78],[122,56,86]];let s=7;
   for(let py=0;py<H;py++)for(let px=0;px<W;px++){const t=py/H,th=BAY[(py&3)*4+(px&3)];const k=Math.min(3,Math.floor(Math.max(0,t-.35)*4.6+th*.9));const c=cols[k];const i=(py*W+px)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}
@@ -445,7 +434,7 @@ function sky(){const cv=$('#skyc'),W=Math.ceil(cv.clientWidth/4),H=Math.ceil(cv.
   x.putImageData(im,0,0)}
 sky();const skyRO=new ResizeObserver(sky);skyRO.observe($('#skyc'));
 
-/* 패럴랙스 */
+/* 패럴랙스: 마우스와 스크롤 */
 const layers=[...document.querySelectorAll('.dio .ly')],hero=$('#top');let mx=0,my=0,tx=0,ty=0;
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1});
 hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
@@ -454,7 +443,7 @@ function para(){mx+=(tx-mx)*.08;my+=(ty-my)*.08;const sc=Math.min(1,scrollY/Math
   requestAnimationFrame(para)}
 if(!RM)para();
 
-/* 작은 픽셀 그림 */
+/* ---------- 작은 픽셀 그림 ---------- */
 function art(ctx,g,W,H){
   const s=W/52,R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x*s),Math.round(y*s),Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s)))};
   const P1='#ff5b3a',P2='#49b6ff',ink=g.dark?'#f4efe6':'#2b1a2e',gr=hex(mul(rgb(g.bg),.82));
@@ -466,7 +455,7 @@ function art(ctx,g,W,H){
   if(g.g==='협동'){R(0,20,52,6,gr);R(21,4,10,6,'#c98a3c');R(21,6,10,1,'#9a6428');guy(17,20,P1,1);guy(29,20,P2,-1);R(44,3,4,4,'#ffc23d')}
   if(g.g==='퍼즐'){for(let r=0;r<4;r++)for(let c=0;c<5;c++){const on=(r*7+c*3+g.id.length)%3;if(on){R(4+c*4,5+r*4,3,3,on===1?P1:hex(mul(rgb(P1),.7)));R(28+c*4,5+r*4,3,3,on===2?P2:hex(mul(rgb(P2),.7)))}}R(25,8,2,15,ink)}
   if(g.g==='슈팅'){R(5,8,2,6,P1);R(7,9,2,4,P1);R(9,10,3,2,P1);R(45,14,2,6,P2);R(43,15,2,4,P2);R(40,16,3,2,P2);[16,22,28].forEach(x=>R(x,10,2,2,'#ffc23d'));[34,28].forEach(x=>R(x,16,2,2,ink))}
-  if(s>=1){const sc=[g.id.length%4+1,g.t.length%3+1];sc.forEach((n,k)=>{const f=FONT[String(n)];for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(f[r*3+c]==='1')R(22+k*6+c,1+r,1,1,ink)})}
+  if(s>=1){/* 점수 */const sc=[g.id.length%4+1,g.t.length%3+1];sc.forEach((n,k)=>{const f=FONT[String(n)];for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(f[r*3+c]==='1')R(22+k*6+c,1+r,1,1,ink)})}
 }
 function diskSprite(cv,g){
   const x=cv.getContext('2d'),C=rgb(g.col),D=hex(mul(C,.72)),Lt=hex(C.map(v=>v+(255-v)*.3)),c=g.col;
@@ -477,7 +466,8 @@ function diskSprite(cv,g){
   x.fillStyle='#2b1a2e';x.fillRect(2,37,3,3);
   x.save();x.translate(7,18);art(x,g,26,13);x.restore();
 }
-diskSprite($('#logo'),{col:'#ffc23d',bg:'#fff0c8',g:'대전',id:'logo',t:'logo',dark:0});
+diskSprite($('#logo'),{col:'#ffc23d',bg:'#fff0c8',g:'대전',id:'logo',t:'logo'});
+/* 규칙 아이콘 */
 (()=>{const ic=(id,fn)=>{const x=document.getElementById(id).getContext('2d');fn((a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)})};
  ic('r1',R=>{R(2,2,16,16,'#ffc23d');R(2,2,16,1,'#ffe08a');R(6,2,8,6,'#cfd3da');R(10,3,2,4,'#5b6270');R(4,10,12,8,'#fbf7ee');R(5,12,10,1,'#d8cfbf');R(5,14,7,1,'#d8cfbf');R(2,17,16,1,'#a8761c')});
  ic('r2',R=>{R(3,6,6,9,'#ff5b3a');R(6,8,2,2,'#fff');R(11,6,6,9,'#49b6ff');R(12,8,2,2,'#fff');R(2,15,16,2,'#2b1a2e')});
@@ -519,36 +509,47 @@ function openGame(id,fromHash){
   const light=['#f4efe6','#ffc23d','#5fd3a8','#49b6ff'].includes(g.col);
   dlg.style.setProperty('--c',g.col);dlg.style.setProperty('--tc',light?'#2b1a2e':'#fff');
   $('#dwin').innerHTML=`<div class="tb"><span>${esc(con.n)} 출품작</span><button class="x" id="dclose" aria-label="닫기">×</button></div>
-  <div class="db"><div><div class="shot"><canvas id="dart" width="52" height="26"></canvas></div>${g.k1||g.k2?`<div class="keys">${g.k1?`<div><b>1P</b>${esc(g.k1)}</div>`:''}${g.k2?`<div><b>2P</b>${esc(g.k2)}</div>`:''}</div>`:''}</div>
+  <div class="db"><div><div class="shot"><canvas id="dart" width="52" height="26"></canvas></div><div class="keys"><div><b>1P</b>${esc(g.k1)}</div><div><b>2P</b>${esc(g.k2)}</div></div></div>
   <div><h2 id="dtitle">${esc(g.t)}</h2><p class="team">${esc(g.team)}</p><p>${esc(g.d)}</p>
    <dl class="facts"><dt>연도</dt><dd>${g.y}년</dd><dt>공모전</dt><dd>${esc(con.n)}</dd><dt>장르</dt><dd>${esc(g.g)} · 2인용</dd><dt>실행</dt><dd>${[g.web&&'웹 브라우저',g.exe&&'Windows (.exe)'].filter(Boolean).join(', ')}</dd></dl>
    <div class="big"><span class="px">${fmt(g.b)} / ${fmt(L)} 바이트 (${p.toFixed(1)}%)</span>${blocks(p).replace('class="blocks"','class="blocks" style="display:grid"')}<span class="hint">디스켓에 ${fmt(L-g.b)}바이트가 남아요.</span></div>
-   <div class="act">${g.web?`<button class="btn" id="play">▶ 바로 플레이</button>`:''}${g.exe?`<a class="btn ${g.web?'b':'y'}" id="dl" href="${g.downloadUrl}" download>⭳ 다운로드 ${g.downloadSize?`<span class="px" style="font-size:15px">${g.downloadSize}</span>`:''}</a>`:''}</div>
-   <p class="hint">${g.exe?'Windows 10·11용입니다. 압축을 풀고 .exe를 실행하세요.':'설치 없이 브라우저에서 실행돼요.'}</p></div></div>`;
+   <div class="act">${g.web?`<button class="btn" id="play">▶ 바로 플레이</button>`:''}${g.exe?`<a class="btn ${g.web?'b':'y'}" id="dl" href="games/${g.id}.zip" download>⭳ 다운로드 <span class="px" style="font-size:15px">${mb(g.b)}</span></a>`:''}</div>
+   <p class="hint">${g.exe?'Windows 10·11용 .zip이에요. 압축을 풀고 .exe를 실행하세요.':'설치 없이 브라우저에서 실행돼요.'}</p></div></div>`;
   art($('#dart').getContext('2d'),g,52,26);
   if(!dlg.open)dlg.showModal();
   if(!fromHash)try{history.replaceState(null,'','#game-'+g.id)}catch(_){}
   $('#dclose').onclick=()=>dlg.close();
   const pb=$('#play');if(pb)pb.onclick=()=>play(g);
-  const db=$('#dl');if(db&&!g.downloadUrl.startsWith('http'))db.onclick=e=>{e.preventDefault();toast(`샘플이라 파일이 없어요. 실제 사이트에서는 다운로드할 수 있습니다.`)};
+  const db=$('#dl');if(db)db.onclick=e=>{e.preventDefault();toast(`샘플이라 파일이 없어요. 실제 사이트에서는 games/${g.id}.zip을 내려받아요.`)};
 }
 dlg.addEventListener('close',()=>{try{history.replaceState(null,'','#album')}catch(_){}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-const fromHash=()=>{const m=location.hash.match(/^#game-([a-z0-9-]+)$/);if(m)openGame(m[1],true)};
+const fromHash=()=>{const m=location.hash.match(/^#game-([a-z]+)$/);if(m)openGame(m[1],true)};
 addEventListener('hashchange',fromHash);
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)}
 
-/* 웹 플레이 */
+/* 웹 플레이: 실제 사이트에서는 <iframe src="games/ID/index.html">. 여기서는 샘플 게임을 srcdoc으로 띄운다 */
+function gameDoc(g){return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#120a17;overflow:hidden}canvas{width:100%;height:100%;image-rendering:pixelated;display:block;touch-action:none}</style></head><body><canvas id="c" width="160" height="100"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),k={},s={a:40,b:40,bx:80,by:50,vx:1.2,vy:.7,p:0,q:0};
+onkeydown=e=>{k[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow'))e.preventDefault()};onkeyup=e=>{k[e.key.toLowerCase()]=0};
+c.onpointermove=c.onpointerdown=e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*160,py=(e.clientY-r.top)/r.height*100-10;if(e.buttons||e.pointerType==='touch'){if(px<80)s.a=py;else s.b=py}};
+function f(){if(k.w)s.a-=2;if(k.s)s.a+=2;if(k.arrowup)s.b-=2;if(k.arrowdown)s.b+=2;s.a=Math.max(0,Math.min(80,s.a));s.b=Math.max(0,Math.min(80,s.b));
+s.bx+=s.vx;s.by+=s.vy;if(s.by<2||s.by>97)s.vy*=-1;if(s.bx<10&&s.by>s.a&&s.by<s.a+20)s.vx=Math.abs(s.vx)*1.04;if(s.bx>150&&s.by>s.b&&s.by<s.b+20)s.vx=-Math.abs(s.vx)*1.04;
+if(s.bx<0||s.bx>160){s.bx<0?s.q++:s.p++;s.vx=s.bx<0?1.2:-1.2;s.bx=80;s.by=50}
+x.fillStyle='${g.dark?'#1f1a3e':'#14324d'}';x.fillRect(0,0,160,100);x.fillStyle='#2d5b7d';for(let y=0;y<100;y+=8)x.fillRect(79,y,2,4);
+x.fillStyle='#ff6a4a';x.fillRect(6,Math.round(s.a),4,20);x.fillStyle='#5cc4ff';x.fillRect(150,Math.round(s.b),4,20);x.fillStyle='#fff6d6';x.fillRect(Math.round(s.bx)-2,Math.round(s.by)-2,4,4);
+x.fillStyle='#ffe08a';x.font='10px monospace';x.textAlign='center';x.fillText(s.p,66,12);x.fillText(s.q,94,12);requestAnimationFrame(f)}f();focus();
+<\/script></body></html>`}
 function play(g){
   $('#pwin').innerHTML=`<div class="tb" style="--c:#120a17"><span>${esc(g.t)} · 웹 플레이</span><button class="x" id="pclose" aria-label="닫기">×</button></div>
-  <div class="pb"><iframe id="frame" title="${esc(g.t)} 웹 빌드" src="${g.webPath}"></iframe>
-  ${g.k1||g.k2?`<div class="keys">${g.k1?`<div><b>1P</b>${esc(g.k1)}</div>`:''}${g.k2?`<div><b>2P</b>${esc(g.k2)}</div>`:''}</div>`:''}
-  <p class="hint">게임 화면을 한 번 클릭해야 키보드 입력이 작동해요.</p></div>`;
-  pl.showModal();$('#pclose').onclick=()=>pl.close();
+  <div class="pb"><iframe id="frame" title="${esc(g.t)} 웹 빌드" sandbox="allow-scripts"></iframe>
+  <div class="keys"><div><b>1P</b>W·S 또는 화면 왼쪽을 끌기</div><div><b>2P</b>↑·↓ 또는 화면 오른쪽을 끌기</div></div>
+  <p class="hint">샘플 게임이에요. 실제 사이트에서는 이 iframe에 출품작의 웹 빌드(games/${esc(g.id)}/index.html)가 열려요. 게임 화면을 한 번 눌러야 키보드가 먹어요.</p></div>`;
+  $('#frame').srcdoc=gameDoc(g);pl.showModal();$('#pclose').onclick=()=>pl.close();
 }
 pl.addEventListener('close',()=>{$('#pwin').innerHTML=''});
 
-loadGames();
+render();fromHash();
 }
 </script>
 </body>
