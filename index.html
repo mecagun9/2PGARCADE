@@ -19,11 +19,7 @@ body{font-family:'Noto Sans KR','Helvetica Neue',Helvetica,Arial,sans-serif;back
 .lang-ja body,.lang-ja .hero-title,.lang-ja .about-title,.lang-ja .card-title{font-family:'Noto Sans JP','Helvetica Neue',Helvetica,Arial,sans-serif;}
 .mono{font-family:'Space Mono',monospace;}
 
-/* LANG SWITCHER */
-.lang-bar{
-  background:#F4F2EE;border-bottom:1px solid #D8D3C8;
-  padding:8px 48px;display:flex;justify-content:flex-end;align-items:center;gap:12px;
-}
+/* FOOTER LANG & SOCIAL */
 .social-links{display:flex;align-items:center;gap:4px;}
 .social-link{
   width:27px;height:27px;display:flex;align-items:center;justify-content:center;
@@ -40,18 +36,6 @@ body{font-family:'Noto Sans KR','Helvetica Neue',Helvetica,Arial,sans-serif;back
 }
 .lang-btn:hover{border-color:#2563EB;color:#2563EB;}
 .lang-btn.active{background:#2563EB;border-color:#2563EB;color:#FFFFFF;}
-
-/* NAV */
-.sitenav{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:18px 48px;border-bottom:2px solid #1A1410;
-  background:#FFFFFF;position:sticky;top:0;z-index:100;
-}
-.sitelogo{font-weight:900;font-size:20px;letter-spacing:1px;color:#1A1410;text-decoration:none;}
-.navlinks{display:flex;gap:32px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;}
-.navlinks a{color:#1A1410;text-decoration:none;transition:color 0.2s;}
-.navlinks a:hover{color:#2563EB;}
-.navlinks a.active{color:#2563EB;border-bottom:1.5px solid #2563EB;padding-bottom:2px;}
 
 /* HERO */
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:600px;border-bottom:2px solid #1A1410;}
@@ -120,41 +104,18 @@ body{font-family:'Noto Sans KR','Helvetica Neue',Helvetica,Arial,sans-serif;back
   .cards{grid-template-columns:1fr 1fr;}
   .card:nth-child(2){border-right:none;}
   .card:nth-child(1),.card:nth-child(2){border-bottom:2px solid #1A1410;}
-  .sitenav{padding:16px 24px;}
-  .lang-bar{padding:8px 24px;}
-  .navlinks{gap:16px;font-size:10px;}
   .hero-left{padding:40px 24px;}
   .hero-title{font-size:36px;}
   .about-section{padding:56px 24px;}
 }
 @media(max-width:600px){
-  .sitenav{padding:14px 16px;flex-wrap:wrap;gap:12px;}
-  .sitelogo{flex:1 0 100%;font-size:17px;}
-  .navlinks{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;font-size:9px;}
-  .navlinks a{white-space:nowrap;}
+  .lang-switcher{flex-wrap:wrap;}
+  .footer-info{text-align:left;}
 }
 </style>
 </head>
 <body>
 
-<!-- LANG BAR -->
-<div class="lang-bar">
-  <div class="social-links" aria-label="Social media">
-    <a class="social-link" href="https://x.com/2PGAMEARCADE" target="_blank" rel="noopener noreferrer" aria-label="2P GAME ARCADE on X">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
-    </a>
-    <a class="social-link" href="https://www.instagram.com/2pgamearcade/" target="_blank" rel="noopener noreferrer" aria-label="2P GAME ARCADE on Instagram">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-    </a>
-  </div>
-  <div class="lang-switcher">
-    <button class="lang-btn active" onclick="setLang('ko')">한국어</button>
-    <button class="lang-btn" onclick="setLang('ja')">日本語</button>
-    <button class="lang-btn" onclick="setLang('en')">English</button>
-  </div>
-</div>
-
-<!-- NAV -->
 <nav>
   <div class="wrap">
     <a href="index.html" class="logo">2P 게임 아케이드</a>
@@ -235,6 +196,21 @@ body{font-family:'Noto Sans KR','Helvetica Neue',Helvetica,Arial,sans-serif;back
     </div>
   </div>
   <div class="footer-info">
+    <div style="margin-bottom:12px;">
+      <div class="social-links" style="display:inline-flex;gap:8px;margin-bottom:8px;" aria-label="Social media">
+        <a class="social-link" href="https://x.com/2PGAMEARCADE" target="_blank" rel="noopener noreferrer" aria-label="2P GAME ARCADE on X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/2pgamearcade/" target="_blank" rel="noopener noreferrer" aria-label="2P GAME ARCADE on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+        </a>
+      </div>
+      <div class="lang-switcher" style="display:inline-flex;gap:4px;margin-left:8px;">
+        <button class="lang-btn active" onclick="setLang('ko')">한국어</button>
+        <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" onclick="setLang('en')">ENGLISH</button>
+      </div>
+    </div>
     <div>© 2025 2P 게임 아케이드</div>
     <div>made by mecagun / ji soo</div>
   </div>
@@ -301,7 +277,7 @@ function setLang(lang) {
   }
 
   // nav links
-  document.querySelectorAll('.navlinks a[data-' + lang + ']').forEach(a => {
+  document.querySelectorAll('.links a[data-' + lang + ']').forEach(a => {
     a.textContent = a.getAttribute('data-' + lang);
   });
 }

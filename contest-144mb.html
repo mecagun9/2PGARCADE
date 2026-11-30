@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11110e">
+  <meta name="theme-color" content="#2b1a36">
   <title>1.44MB GAME_DEV CONTEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=Pixelify+Sans:wght@500;700&family=Gowun+Dodum&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pixel.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Press+Start+2P&display=swap');
 
     :root { --ink:#11110e; --paper:#ece5d5; --paper-deep:#d8cdb8; --orange:#f06b32; --amber:#eba638; --green:#82ca45; --cyan:#54c9ce; --muted:#79705f; --line:rgba(17,17,14,.22); --pixel:'Press Start 2P', monospace; --body:'Gowun Dodum', sans-serif; }
     * { box-sizing:border-box; }
@@ -21,12 +24,7 @@
     .cursor-pixel { position:fixed; width:7px; height:7px; z-index:30; pointer-events:none; background:var(--orange); transform:translate(-50%,-50%); animation:fade .55s steps(4) forwards; }
     @keyframes fade { to { opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(45deg); } }
 
-    nav { position:sticky; top:0; z-index:15; display:flex; justify-content:space-between; align-items:center; padding:16px clamp(18px,4vw,68px); color:var(--paper); background:rgba(17,17,14,.93); border-bottom:2px solid var(--orange); backdrop-filter:blur(10px); }
-    .brand { color:var(--amber); font:12px/1.5 var(--pixel); letter-spacing:1px; text-decoration:none; }
-    .nav-links { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px; }
-    .nav-links a { color:var(--paper); font:9px var(--pixel); text-decoration:none; white-space:nowrap; transition:all .2s; padding:8px 12px; border-radius:4px; }
-    .nav-links a:hover { background:rgba(255,255,255,.1); }
-    .nav-links a.active { background:rgba(255,215,0,.25); color:#fff; }
+    /* 헤더는 pixel.css에서 처리 */
 
     .hero { min-height:calc(100vh - 51px); position:relative; display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:center; padding:clamp(60px,8vw,120px) clamp(20px,7vw,120px); overflow:hidden; background:var(--ink); color:var(--paper); }
     .hero:before { content:''; position:absolute; inset:0; opacity:.18; background:linear-gradient(90deg,transparent 49.5%,rgba(84,201,206,.28) 50%,transparent 50.5%),linear-gradient(transparent 49.5%,rgba(84,201,206,.18) 50%,transparent 50.5%); background-size:42px 42px; }
@@ -172,7 +170,17 @@
 </head>
 <body>
   <div class="grain"></div><div class="scanlines"></div>
-  <nav><a class="brand" href="index.html">2P_GAME_ARCADE</a><div class="nav-links"><a href="contests.html" class="active">공모전</a><a href="events.html">행사</a><a href="games.html">게임 아카이브</a><a href="about.html">ABOUT</a></div></nav>
+  <nav>
+    <div class="wrap">
+      <a href="index.html" class="logo">2P 게임 아케이드</a>
+      <div class="links">
+        <a href="contests.html" class="active">공모전</a>
+        <a href="events.html">행사</a>
+        <a href="games.html">게임 아카이브</a>
+        <a href="about.html">ABOUT</a>
+      </div>
+    </div>
+  </nav>
   <main>
     <header class="hero" id="top">
       <div class="hero-copy"><div class="kicker">// GAME_DEV CONTEST_2026</div><h1>1.44<span>MEGABYTES MAX</span></h1><div class="byte-tag">1,474,560 BYTES<br>FIT IT ON A FLOPPY_</div><div class="hero-meta"><b>~ 26. 09. 04</b><b>누구나 참가</b><b>엔진 자유</b></div></div>
