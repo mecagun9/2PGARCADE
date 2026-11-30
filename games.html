@@ -1,873 +1,236 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>게임 아카이브 - 2P 게임 아케이드</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/fonts-archive/DungGeunMo@latest/DungGeunMo.css" rel="stylesheet">
-    <style>
-        /* 레트로 아케이드 스타일 */
-        :root {
-            --neon-magenta: #ff00ff;
-            --neon-cyan: #00ffff;
-            --neon-yellow: #ffff00;
-            --neon-pink: #ff1493;
-            --neon-green: #39ff14;
-            --arcade-bg: #0a0014;
-            --arcade-dark: #1a0033;
-            --arcade-purple: #2d1b4e;
-        }
-        
-        @keyframes flicker {
-            0%, 100% { opacity: 1; }
-            41%, 43%, 45% { opacity: 0.92; }
-        }
-        
-        @keyframes glow-pulse {
-            0%, 100% { filter: drop-shadow(0 0 8px currentColor); }
-            50% { filter: drop-shadow(0 0 16px currentColor); }
-        }
-        
-        @keyframes scanline {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(100%); }
-        }
-        
-        @keyframes coin-bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-        
-        body.arcade-page {
-            background: var(--arcade-bg);
-            color: var(--neon-cyan);
-            font-family: 'DungGeunMo', monospace;
-            position: relative;
-            overflow-x: hidden;
-        }
-        
-        @media (prefers-reduced-motion: no-preference) {
-            body.arcade-page::before {
-                content: '';
-                position: fixed;
-                inset: 0;
-                background: repeating-linear-gradient(
-                    0deg,
-                    transparent 0px,
-                    rgba(0, 255, 255, 0.03) 1px,
-                    transparent 2px,
-                    transparent 4px
-                );
-                pointer-events: none;
-                z-index: 1;
-                animation: flicker 3s infinite;
-            }
-        }
-        
-        body.arcade-page::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 0, 20, 0.6) 100%);
-            pointer-events: none;
-            z-index: 1;
-        }
-        
-        .arcade-hero {
-            background: 
-                linear-gradient(180deg, var(--arcade-purple) 0%, var(--arcade-bg) 100%);
-            padding: 60px 24px;
-            text-align: center;
-            border-bottom: 3px solid var(--neon-magenta);
-            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
-            position: relative;
-            z-index: 2;
-        }
-        
-        .arcade-hero::before {
-            content: '▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼';
-            position: absolute;
-            top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--neon-yellow);
-            font-size: 12px;
-            letter-spacing: 8px;
-            opacity: 0.6;
-        }
-        
-        .arcade-hero h1 {
-            font-family: 'Press Start 2P', monospace;
-            font-size: clamp(24px, 5vw, 48px);
-            color: var(--neon-magenta);
-            margin-bottom: 24px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 
-                0 0 10px var(--neon-magenta),
-                0 0 20px var(--neon-magenta),
-                0 0 30px var(--neon-magenta);
-        }
-        
-        @media (prefers-reduced-motion: no-preference) {
-            .arcade-hero h1 {
-                animation: glow-pulse 2s ease-in-out infinite;
-            }
-        }
-        
-        .arcade-hero p {
-            font-size: 14px;
-            color: var(--neon-cyan);
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.8;
-            text-shadow: 0 0 8px var(--neon-cyan);
-        }
-
-        /* 필터 */
-        .filters {
-            max-width: 1200px;
-            margin: 32px auto;
-            padding: 0 24px;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .filter-btn {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 10px;
-            padding: 10px 16px;
-            border: 2px solid var(--neon-cyan);
-            background: var(--arcade-dark);
-            color: var(--neon-cyan);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-        }
-
-        .filter-btn:hover {
-            background: var(--arcade-purple);
-            box-shadow: 0 0 20px var(--neon-cyan);
-            transform: translateY(-2px);
-        }
-
-        .filter-btn.active {
-            background: var(--neon-cyan);
-            color: var(--arcade-bg);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 30px var(--neon-cyan);
-        }
-
-        /* 게임 그리드 */
-        .games-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 24px 80px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 32px;
-        }
-
-        .game-card {
-            background: 
-                linear-gradient(135deg, var(--arcade-purple) 0%, var(--arcade-dark) 100%);
-            border: 3px solid var(--neon-magenta);
-            overflow: hidden;
-            transition: all 0.3s ease;
-            position: relative;
-            box-shadow: 
-                0 0 20px rgba(255, 0, 255, 0.3),
-                inset 0 0 20px rgba(255, 0, 255, 0.1);
-        }
-        
-        .game-card::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, var(--neon-magenta), var(--neon-cyan), var(--neon-yellow), var(--neon-magenta));
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .game-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--neon-cyan);
-            box-shadow: 
-                0 0 40px var(--neon-cyan),
-                0 10px 30px rgba(0, 255, 255, 0.3);
-        }
-        
-        @media (prefers-reduced-motion: no-preference) {
-            .game-card:hover::before {
-                opacity: 1;
-                animation: glow-pulse 1.5s ease-in-out infinite;
-            }
-        }
-
-        .game-card-thumb {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            background: var(--arcade-bg);
-            display: block;
-            border-bottom: 2px solid var(--neon-cyan);
-            filter: brightness(0.9) contrast(1.1);
-        }
-
-        .game-card-body {
-            padding: 20px;
-        }
-
-        .game-card-title {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 14px;
-            color: var(--neon-yellow);
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-            line-height: 1.6;
-            text-shadow: 0 0 10px var(--neon-yellow);
-        }
-
-        .game-card-meta {
-            font-size: 11px;
-            color: var(--neon-cyan);
-            margin-bottom: 12px;
-            opacity: 0.8;
-        }
-
-        .game-card-desc {
-            font-size: 12px;
-            color: var(--neon-cyan);
-            line-height: 1.8;
-            margin-bottom: 12px;
-            opacity: 0.9;
-        }
-
-        .game-card-tags {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .game-tag {
-            font-size: 9px;
-            font-family: 'Press Start 2P', monospace;
-            padding: 6px 10px;
-            background: rgba(0, 255, 255, 0.1);
-            color: var(--neon-cyan);
-            border: 1px solid var(--neon-cyan);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .play-type-badge {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 8px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            z-index: 10;
-        }
-
-        .play-type-badge.web {
-            background: rgba(57, 255, 20, 0.2);
-            color: var(--neon-green);
-            border: 2px solid var(--neon-green);
-            box-shadow: 0 0 20px var(--neon-green);
-            text-shadow: 0 0 8px var(--neon-green);
-        }
-
-        .play-type-badge.download {
-            background: rgba(0, 255, 255, 0.2);
-            color: var(--neon-cyan);
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 20px var(--neon-cyan);
-            text-shadow: 0 0 8px var(--neon-cyan);
-        }
-
-        .play-type-badge.both {
-            background: rgba(255, 0, 255, 0.2);
-            color: var(--neon-magenta);
-            border: 2px solid var(--neon-magenta);
-            box-shadow: 0 0 20px var(--neon-magenta);
-            text-shadow: 0 0 8px var(--neon-magenta);
-        }
-
-        .award-badge {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: rgba(255, 255, 0, 0.2);
-            color: var(--neon-yellow);
-            font-family: 'Press Start 2P', monospace;
-            font-size: 8px;
-            padding: 8px 12px;
-            border: 2px solid var(--neon-yellow);
-            box-shadow: 0 0 20px var(--neon-yellow);
-            text-shadow: 0 0 8px var(--neon-yellow);
-            z-index: 10;
-        }
-        
-        @media (prefers-reduced-motion: no-preference) {
-            .award-badge {
-                animation: coin-bounce 1s ease-in-out infinite;
-            }
-        }
-
-        .game-card-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .action-btn {
-            flex: 1;
-            padding: 12px 16px;
-            border: 2px solid;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 9px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-decoration: none;
-            text-transform: uppercase;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .action-btn::before {
-            content: 'INSERT COIN';
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .action-btn.play {
-            background: rgba(57, 255, 20, 0.1);
-            color: var(--neon-green);
-            border-color: var(--neon-green);
-            text-shadow: 0 0 8px var(--neon-green);
-        }
-
-        .action-btn.play:hover {
-            background: var(--neon-green);
-            color: var(--arcade-bg);
-            box-shadow: 0 0 30px var(--neon-green);
-            text-shadow: none;
-        }
-
-        .action-btn.download {
-            background: rgba(0, 255, 255, 0.1);
-            color: var(--neon-cyan);
-            border-color: var(--neon-cyan);
-            text-shadow: 0 0 8px var(--neon-cyan);
-        }
-
-        .action-btn.download:hover {
-            background: var(--neon-cyan);
-            color: var(--arcade-bg);
-            box-shadow: 0 0 30px var(--neon-cyan);
-            text-shadow: none;
-        }
-
-        /* 모달 플레이어 - 아케이드 스크린 */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 0, 20, 0.95);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--arcade-dark);
-            border: 4px solid var(--neon-magenta);
-            width: 100%;
-            max-width: 1200px;
-            max-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 
-                0 0 60px var(--neon-magenta),
-                inset 0 0 40px rgba(255, 0, 255, 0.2);
-            position: relative;
-        }
-        
-        .modal-content::before {
-            content: '';
-            position: absolute;
-            top: -4px;
-            left: -4px;
-            right: -4px;
-            bottom: -4px;
-            background: linear-gradient(45deg, 
-                var(--neon-magenta) 0%, 
-                var(--neon-cyan) 25%, 
-                var(--neon-yellow) 50%, 
-                var(--neon-cyan) 75%, 
-                var(--neon-magenta) 100%);
-            z-index: -1;
-            opacity: 0.5;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 24px;
-            background: var(--arcade-purple);
-            border-bottom: 2px solid var(--neon-cyan);
-        }
-
-        .modal-title {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 14px;
-            letter-spacing: 2px;
-            color: var(--neon-yellow);
-            text-shadow: 0 0 10px var(--neon-yellow);
-            text-transform: uppercase;
-        }
-
-        .modal-controls {
-            display: flex;
-            gap: 12px;
-        }
-
-        .modal-btn {
-            background: rgba(0, 255, 255, 0.1);
-            border: 2px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Press Start 2P', monospace;
-        }
-
-        .modal-btn:hover {
-            background: var(--neon-cyan);
-            color: var(--arcade-bg);
-            box-shadow: 0 0 30px var(--neon-cyan);
-        }
-
-        .modal-body {
-            flex: 1;
-            position: relative;
-            background: #000;
-            border: 8px solid var(--arcade-purple);
-            box-shadow: inset 0 0 40px rgba(255, 0, 255, 0.3);
-        }
-        
-        @media (prefers-reduced-motion: no-preference) {
-            .modal-body::before {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background: repeating-linear-gradient(
-                    0deg,
-                    transparent 0px,
-                    rgba(0, 255, 255, 0.05) 2px,
-                    transparent 4px
-                );
-                pointer-events: none;
-                z-index: 1;
-            }
-        }
-
-        .game-frame {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        /* 빈 상태 */
-        .empty-state {
-            text-align: center;
-            padding: 80px 24px;
-            color: var(--neon-cyan);
-        }
-
-        .empty-state-icon {
-            font-size: 64px;
-            margin-bottom: 16px;
-            filter: drop-shadow(0 0 20px var(--neon-cyan));
-        }
-
-        /* 모바일 반응형 */
-        @media (max-width: 768px) {
-            .arcade-hero h1 {
-                font-size: 20px;
-                letter-spacing: 1px;
-            }
-            
-            .arcade-hero p {
-                font-size: 12px;
-            }
-            
-            .games-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            
-            .filter-btn {
-                font-size: 8px;
-                padding: 8px 12px;
-            }
-            
-            .game-card-title {
-                font-size: 12px;
-            }
-            
-            .action-btn {
-                font-size: 8px;
-                padding: 10px 12px;
-            }
-
-            .modal-content {
-                max-height: 100vh;
-                height: 100vh;
-                border: 2px solid var(--neon-magenta);
-            }
-            
-            .modal-title {
-                font-size: 10px;
-            }
-            
-            .modal-btn {
-                width: 32px;
-                height: 32px;
-                font-size: 14px;
-            }
-
-            .modal {
-                padding: 0;
-            }
-            
-            .modal-body {
-                border-width: 4px;
-            }
-        }
-        
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation: none !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport"="width=device-width, initial-scale=1">
+<title>게임 아카이브 - 2P 게임 아케이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* VOICE 놀이: 손으로 만든 작은 방 하나를 들여다보는 기분
+   IDEA 아이소메트릭 픽셀 디오라마 — 공모전 작업실 한 칸, 출품작은 그 방에서 나온 디스켓
+   PICTURE 오후 5시 햇살이 드는 방: CRT에서 2P 탁구가 돌고, 디스켓이 쌓이고, 몇 장은 떠 있다
+   COLOUR 자두색 하늘 필드 + 살구색 지면, 1P 토마토 / 2P 하늘색 / 머스터드
+   TYPE Do Hyeon(제목) + Noto Sans KR(본문) + Pixelify Sans(숫자·배지)
+   LAYOUT 왼쪽 제목·검색, 오른쪽 디오라마. 폰: 제목 → 디오라마 → 검색 */
+:root{color-scheme:light dark;--bg:light-dark(#fbe7d3,#1b1220);--ink:light-dark(#2b1a2e,#f5e9df);--mute:light-dark(#6e5562,#bda9b4);--card:light-dark(#fff6ec,#271a2d);--line:light-dark(#2b1a2e,#f5e9df);--soft:light-dark(#f4d6bb,#2f2036);--sky:#2b1a36;--tom:#ff5b3a;--blu:#49b6ff;--mus:#ffc23d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+h1,h2,h3{font-family:"Do Hyeon",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+.px{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+/* 픽셀 테두리: 모서리를 한 칸씩 깎은 상자 */
+.pbox{position:relative;background:var(--card);box-shadow:0 -4px 0 0 var(--line),0 4px 0 0 var(--line),-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 12px 0 0 rgba(43,26,46,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;cursor:pointer;text-decoration:none;font-family:"Do Hyeon",sans-serif;font-size:19px;background:var(--tom);color:#fff;box-shadow:0 -3px 0 0 #2b1a2e,0 3px 0 0 #2b1a2e,-3px 0 0 0 #2b1a2e,3px 0 0 0 #2b1a2e,inset 0 -6px 0 0 rgba(0,0,0,.25);transform:translateY(0);transition:transform .08s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 -3px 0 0 #2b1a2e,0 3px 0 0 #2b1a2e,-3px 0 0 0 #2b1a2e,3px 0 0 0 #2b1a2e,inset 0 -2px 0 0 rgba(0,0,0,.25)}
+.btn.b{background:var(--blu);color:#14243a}
+.btn.y{background:var(--mus);color:#2b1a2e}
+.hero{position:relative;background:var(--sky);color:#f5e9df;overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
+#skyc{position:absolute;inset:0;width:100%;height:100%}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--mus)}
+.hero p{color:#e6d4dc;font-size:17px;margin:0 0 24px;max-width:28em}
+.hs{display:flex;gap:12px;max-width:30em;margin-bottom:28px}
+.hs input{flex:1;height:52px;border:0;padding:0 16px;font-size:16px;background:#fff6ec;color:#2b1a2e;box-shadow:0 -3px 0 0 #120a17,0 3px 0 0 #120a17,-3px 0 0 0 #120a17,3px 0 0 0 #120a17}
+.hstats{display:flex;gap:28px;flex-wrap:wrap}
+.hstats b{display:block;font-family:"Pixelify Sans",monospace;font-size:34px;line-height:1;color:#fff}
+.hstats span{font-size:14px;color:#d9c3cf}
+.dio{position:relative;width:100%;max-width:720px;margin-inline:auto;aspect-ratio:340/236}
+.dio .ly{position:absolute;inset:0;will-change:transform}
+.dio .ly canvas{position:absolute;inset:0;width:100%;height:100%}
+.dio .base{filter:drop-shadow(0 14px 0 rgba(10,4,14,.45))}
+.glow{position:absolute;left:54.7%;top:39%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(150,215,255,.55),rgba(150,215,255,.18) 55%,transparent);mix-blend-mode:screen;pointer-events:none;animation:hum 3.2s ease-in-out infinite}
+@keyframes hum{50%{opacity:.75}}
+.flt{position:absolute;width:13%;aspect-ratio:34/24}
+.flt canvas{width:100%;height:100%;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(10,4,14,.35))}
+@keyframes bob{50%{transform:translateY(-8%)}}
+.cap{position:absolute;right:2%;bottom:-2%;font-size:13px;color:#d9c3cf}
+@media (prefers-reduced-motion:reduce){.glow,.flt canvas{animation:none}}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:12px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.rules{display:grid;gap:18px;margin-top:20px}
+.rule{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
+.rule canvas{width:76px;height:76px}
+.rule b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px}
+.rule span{color:var(--mute);font-size:15px}
+.rounds{padding:22px}
+.rounds h3{font-size:24px;margin-bottom:12px}
+.rd{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;padding:8px 0}
+.rd small{display:block;color:var(--mute);font-size:13px}
+.rd .tr{height:18px}
+.rd .tr i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--c) 0 9px,transparent 9px 12px)}
+.rd .n{text-align:right;font-size:20px}
+.note{font-size:13px;color:var(--mute)}
+.album{background:var(--soft)}
+.ahead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.tag{display:inline-block;background:var(--mus);color:#2b1a2e;font-size:14px;padding:3px 10px;margin-right:6px}
+.tools{padding:18px;display:grid;gap:14px;margin-bottom:40px}
+.srow{display:flex;gap:12px;flex-wrap:wrap}
+.srow input{flex:1 1 260px;height:48px;border:3px solid var(--line);padding:0 14px;font-size:16px;background:var(--bg)}
+.srow select{height:48px;border:3px solid var(--line);padding:0 10px;font-size:16px;background:var(--bg)}
+.fg{display:flex;gap:12px;align-items:center}
+.fg>span{flex:none;width:4.2em;font-family:"Do Hyeon",sans-serif;font-size:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 8px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 14px;border:0;background:var(--bg);cursor:pointer;font-size:15px;white-space:nowrap;box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line),0 5px 0 0 var(--line)}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);transform:translateY(3px);box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
+.chip.web[aria-pressed=true]{background:var(--tom);color:#fff}
+.cnt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.cnt button{background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink);min-height:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:36px 26px;padding-top:16px}
+.item{position:relative;display:flex;flex-direction:column;gap:12px;perspective:700px;scroll-margin-top:96px}
+.item:hover,.item:focus-within{z-index:40}
+.disk{position:relative;display:block;width:100%;aspect-ratio:40/42;border:0;padding:0;background:none;cursor:pointer;container-type:inline-size;transform-style:preserve-3d;transition:transform .18s ease-out,filter .18s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);filter:drop-shadow(3px 3px 0 var(--edge)) drop-shadow(2px 2px 0 var(--edge)) drop-shadow(0 12px 0 rgba(43,26,46,.22))}
+.disk:hover,.disk:focus-visible{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(-4px,-10px,30px);filter:drop-shadow(3px 3px 0 var(--edge)) drop-shadow(3px 3px 0 var(--edge)) drop-shadow(2px 2px 0 var(--edge)) drop-shadow(0 26px 4px rgba(43,26,46,.28))}
+.disk canvas{position:absolute;inset:0;width:100%;height:100%}
+.disk .t{position:absolute;left:17%;right:17%;top:74%;bottom:2.5%;display:flex;align-items:center;font-family:"Do Hyeon",sans-serif;font-size:9.5cqw;line-height:1.05;color:#2b1a2e;overflow:hidden;text-align:left}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;font-size:14px}
+.meta .sub{color:var(--mute)}
+.bds{display:flex;gap:4px}
+.bd{font-family:"Pixelify Sans",monospace;font-size:13px;padding:1px 7px;background:var(--ink);color:var(--bg)}
+.bd.w{background:var(--tom);color:#fff}
+.blocks{grid-column:1/-1;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;height:10px}
+.blocks i{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.blocks i.on{background:var(--ink)}
+.blocks i.hot{background:var(--tom)}
+.sz{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px}
+footer{background:var(--sky);color:#d9c3cf;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px;color:#fff}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);overflow:visible;max-width:calc(100vw - 32px)}
+dialog::backdrop{background:rgba(27,12,32,.7)}
+.win{background:var(--card);box-shadow:0 -4px 0 0 #120a17,0 4px 0 0 #120a17,-4px 0 0 0 #120a17,4px 0 0 0 #120a17,0 18px 0 0 rgba(10,4,14,.35);max-height:calc(100dvh - 48px);overflow:auto}
+dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:perspective(800px) rotateX(18deg) translateY(30px) scale(.94);opacity:0}}
+@media (prefers-reduced-motion:reduce){dialog[open] .win{animation:none}}
+.tb{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;background:var(--c,var(--sky));color:var(--tc,#fff);font-family:"Do Hyeon",sans-serif;font-size:18px}
+.x{width:44px;height:44px;border:0;background:rgba(0,0,0,.22);color:inherit;font-size:22px;cursor:pointer}
+#dlg{width:min(980px,calc(100vw - 32px))}
+.db{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:24px}
+.shot{position:relative;background:#120a17;padding:10px;box-shadow:6px 6px 0 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.shot canvas{width:100%;aspect-ratio:2/1;display:block}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.keys div{background:var(--soft);padding:10px 12px;font-size:14px}
+.keys b{display:block;font-family:"Pixelify Sans",monospace;font-size:14px}
+.db h2{font-size:clamp(32px,4vw,44px);margin-bottom:4px}
+.team{color:var(--mute);margin:0 0 12px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.big .blocks{height:16px;margin:6px 0}
+.act{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 10px}
+.act .btn{flex:1 1 200px;min-height:56px;font-size:21px}
+.hint{font-size:13px;color:var(--mute)}
+#pl{width:min(900px,calc(100vw - 24px))}
+.pb{padding:14px;display:grid;gap:10px}
+#pl iframe{width:100%;aspect-ratio:16/10;border:0;display:block;background:#120a17}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;font-size:15px;transition:.25s;z-index:50;width:max-content;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hcopy{display:contents}.hero h1{order:1}.hero p{order:2}.dio{order:3;margin:8px 0 18px}.hs{order:4}.hstats{order:5}.about{grid-template-columns:minmax(0,1fr)}.db{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.fg{display:grid;gap:4px}.rd{grid-template-columns:7em minmax(0,1fr) 2em}#dlg,#pl{width:100vw;max-width:100vw;margin:0;height:100dvh;max-height:100dvh}.win{max-height:100dvh;height:100dvh}.db{padding:16px}.hs .btn{flex:none}}
+</style>
 </head>
-<body class="arcade-page">
-    <!-- 상단 네비게이션 -->
-    <header class="top-nav">
-        <div class="top-nav-inner">
-            <a href="index.html" class="brand">
-                <span class="badge-2p">2P</span>
-                게임 아케이드
-            </a>
-            <nav class="primary">
-                <a href="index.html">행사 소개</a>
-                <a href="2025.html">2025년</a>
-                <a href="2024.html">2024년</a>
-                <a href="games.html" class="active">게임 아카이브</a>
-                <a href="contest-144mb.html">공모전</a>
-                <a href="https://www.instagram.com/2pgamearcade" target="_blank">📷 인스타그램</a>
-                <a href="about.html">ABOUT</a>
-            </nav>
-        </div>
-    </header>
+<body>
+<!-- 2P 아케이드 nav 유지 -->
+<nav class="top-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="badge-2p">2P</span>
+      게임 아케이드
+    </a>
+    <nav class="primary">
+      <a href="index.html">행사 소개</a>
+      <a href="2025.html">2025년</a>
+      <a href="2024.html">2024년</a>
+      <a href="games.html" class="active">게임 아카이브</a>
+      <a href="contest-144mb.html">공모전</a>
+      <a href="https://www.instagram.com/2pgamearcade" target="_blank">📷 인스타그램</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+  </div>
+</nav>
 
-    <!-- 히어로 -->
-    <section class="arcade-hero">
-        <h1>◄ GAME ARCHIVE ►</h1>
-        <p>[ INSERT COIN TO START ]</p>
-        <p>2P 게임 아케이드에서 출품된 게임들을 브라우저에서 직접 플레이하거나 다운로드하세요!</p>
-    </section>
-
-    <!-- 필터 (옵션) -->
-    <div class="filters">
-        <button class="filter-btn active" data-filter="all">전체</button>
-        <button class="filter-btn" data-filter="웹">🎮 웹 게임</button>
-        <button class="filter-btn" data-filter="Windows">💾 Windows</button>
-        <button class="filter-btn" data-filter="2025">2025년</button>
-        <button class="filter-btn" data-filter="데모">데모</button>
+<header class="band hero" id="top">
+  <canvas id="skyc" aria-hidden="true"></canvas>
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <h1>플로피 한 장에 담은<br><em>2인용 게임</em> 아카이브</h1>
+      <p>1.44MB 공모전에 출품된 게임을 한 방에 모았어요. 친구와 키보드 하나를 나눠 쓰는 게임들이에요. 웹에서 바로 하거나 내려받아 즐겨 보세요.</p>
+      <form class="hs" id="hs"><input id="hq" type="search" placeholder="게임 이름이나 팀 이름" aria-label="출품작 검색"><button class="btn">찾기</button></form>
+      <div class="hstats"><div><b id="totalCount">...</b><span>출품작</span></div><div><b>1.44MB</b><span>용량 제한</span></div><div><b>2P</b><span>둘이서 함께</span></div></div>
     </div>
-
-    <!-- 게임 그리드 -->
-    <div class="games-container">
-        <div class="games-grid" id="gamesGrid">
-            <!-- 여기에 게임 카드가 동적으로 추가됩니다 -->
-        </div>
-        <div class="empty-state" id="emptyState" style="display: none;">
-            <div class="empty-state-icon">🎮</div>
-            <p>선택한 필터에 해당하는 게임이 없습니다.</p>
-        </div>
+    <div class="dio" id="dio" role="img" aria-label="햇살이 드는 작은 방. 책상 위 CRT 모니터에서 2인용 탁구 게임이 돌아가고, 바닥에는 디스켓이 쌓여 있고, 방 밖으로 디스켓 몇 장이 떠 있다">
+      <div class="ly base" data-f="3"><canvas id="L0" width="340" height="236"></canvas></div>
+      <div class="ly" data-f="5"><canvas id="L1" width="340" height="236"></canvas><canvas id="LS" width="340" height="236"></canvas><div class="glow"></div></div>
+      <div class="ly" data-f="8"><canvas id="L2" width="340" height="236"></canvas></div>
+      <div class="ly" data-f="16" id="floats"></div>
     </div>
+  </div>
+</header>
 
-    <!-- 게임 플레이 모달 -->
-    <div class="modal" id="gameModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title" id="modalTitle">게임</h2>
-                <div class="modal-controls">
-                    <button class="modal-btn" id="fullscreenBtn" title="전체화면">⛶</button>
-                    <button class="modal-btn" id="closeBtn" title="닫기">✕</button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <iframe class="game-frame" id="gameFrame" src=""></iframe>
-            </div>
-        </div>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>1.44MB 공모전이란</h2>
+      <p>3.5인치 플로피 디스크 한 장에 들어가는 2인용 게임을 만드는 공모전이에요. 그래픽, 사운드, 실행 파일까지 모두 합쳐 디스켓 한 장을 넘으면 안 돼요. 이 사이트는 그동안 모인 출품작을 한곳에 보관하는 앨범이에요.</p>
+      <div class="rules">
+        <div class="rule"><canvas id="r1" width="20" height="20"></canvas><div><b class="px">1,474,560 바이트</b><span>실행 파일과 리소스를 모두 합친 크기 제한</span></div></div>
+        <div class="rule"><canvas id="r2" width="20" height="20"></canvas><div><b>둘이서 한 화면</b><span>대전이든 협동이든 2명이 함께 하는 게임</span></div></div>
+        <div class="rule"><canvas id="r3" width="20" height="20"></canvas><div><b>Windows · 웹</b><span>대부분 .exe로 출품되고, 웹 빌드를 함께 낸 게임은 바로 플레이</span></div></div>
+      </div>
     </div>
+    <div class="pbox rounds">
+      <h3>회차별 출품작</h3>
+      <div id="rounds"></div>
+      <p class="note">실제 사이트에서는 공모전 회차별 출품 수가 표시됩니다.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- 푸터 -->
-    <footer>
-        <div class="footer-inner">
-            <div class="brand-block">
-                <div class="brand-name">2P 게임 아케이드</div>
-                <p>함께 플레이하는 즐거움, 협력과 경쟁이 만드는 새로운 경험</p>
-            </div>
-            <div>
-                <h4>링크</h4>
-                <ul>
-                    <li><a href="index.html">행사 소개</a></li>
-                    <li><a href="games.html">게임 아카이브</a></li>
-                    <li><a href="contest-144mb.html">공모전</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>소셜</h4>
-                <ul>
-                    <li><a href="https://www.instagram.com/2pgamearcade" target="_blank">인스타그램</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2025 2P 게임 아케이드</span>
-            <span>made by mecagun / ji soo</span>
-        </div>
-    </footer>
+<section class="band album" id="album">
+  <div class="wrap">
+    <div class="ahead">
+      <div><h2>출품작 앨범</h2><span class="tag">샘플 포함</span></div>
+    </div>
+    <div class="pbox tools">
+      <div class="srow">
+        <input id="q" type="search" placeholder="게임, 팀, 설명에서 찾기" aria-label="검색">
+        <select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="name">이름순</option><option value="small">용량 작은 순</option></select>
+        <button class="chip web" id="webonly" aria-pressed="false">웹에서 바로 플레이</button>
+      </div>
+      <div class="fg"><span>연도</span><div class="chips" id="fy"></div></div>
+      <div class="fg"><span>공모전</span><div class="chips" id="fc"></div></div>
+      <div class="fg"><span>장르</span><div class="chips" id="fgn"></div></div>
+      <div class="cnt"><span id="cnt"></span><button id="reset">필터 초기화</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
 
-    <script>
-        let games = [];
-        let currentFilter = 'all';
+<footer class="band" id="foot">
+  <div class="wrap">
+    <div><b>2P 게임 아케이드</b><br>함께 플레이하는 즐거움, 협력과 경쟁이 만드는 새로운 경험</div>
+    <div>© 2025 2P 게임 아케이드<br>made by mecagun / ji soo</div>
+  </div>
+</footer>
 
-        // 게임 데이터 로드
-        async function loadGames() {
-            try {
-                const response = await fetch('games.json');
-                games = await response.json();
-                renderGames();
-                updateURLFromHash();
-            } catch (error) {
-                console.error('게임 데이터 로드 실패:', error);
-            }
-        }
+<dialog id="dlg" aria-labelledby="dtitle"><div class="win" id="dwin"></div></dialog>
+<dialog id="pl" aria-label="웹 플레이"><div class="win" id="pwin"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
-        // 게임 카드 렌더링
-        function renderGames() {
-            const grid = document.getElementById('gamesGrid');
-            const emptyState = document.getElementById('emptyState');
-            
-            const filteredGames = currentFilter === 'all' 
-                ? games 
-                : games.filter(game => 
-                    game.year === currentFilter || 
-                    game.contest === currentFilter ||
-                    game.tags.includes(currentFilter)
-                );
-
-            if (filteredGames.length === 0) {
-                grid.style.display = 'none';
-                emptyState.style.display = 'block';
-                return;
-            }
-
-            grid.style.display = 'grid';
-            emptyState.style.display = 'none';
-            grid.innerHTML = '';
-
-            filteredGames.forEach(game => {
-                const card = document.createElement('div');
-                card.className = 'game-card';
-
-                // 플레이 타입 뱃지
-                let playTypeBadge = '';
-                if (game.playType === 'web') {
-                    playTypeBadge = '<div class="play-type-badge web">🎮 바로 플레이</div>';
-                } else if (game.playType === 'download') {
-                    playTypeBadge = '<div class="play-type-badge download">💾 다운로드</div>';
-                } else if (game.playType === 'both') {
-                    playTypeBadge = '<div class="play-type-badge both">🎮💾 웹+다운</div>';
-                }
-
-                // 수상 뱃지
-                const awardBadge = game.award 
-                    ? `<div class="award-badge">${game.award}</div>` 
-                    : '';
-
-                // 액션 버튼
-                let actions = '';
-                if (game.playType === 'web' || game.playType === 'both') {
-                    actions += `<button class="action-btn play" onclick="event.stopPropagation(); openGame('${game.id}')">🎮 플레이</button>`;
-                }
-                if (game.playType === 'download' || game.playType === 'both') {
-                    const sizeInfo = game.downloadSize ? ` (${game.downloadSize})` : '';
-                    actions += `<a class="action-btn download" href="${game.downloadUrl}" onclick="event.stopPropagation()" target="_blank" rel="noopener noreferrer">💾 Windows 다운로드${sizeInfo}</a>`;
-                }
-
-                card.innerHTML = `
-                    ${playTypeBadge}
-                    ${awardBadge}
-                    <img src="${game.thumbnail}" alt="${game.title}" class="game-card-thumb" onerror="this.src='assets/game1.jpg'">
-                    <div class="game-card-body">
-                        <h3 class="game-card-title">${game.title}</h3>
-                        <div class="game-card-meta">${game.author} · ${game.contest} ${game.year}</div>
-                        <p class="game-card-desc">${game.description}</p>
-                        <div class="game-card-tags">
-                            ${game.tags.map(tag => `<span class="game-tag">${tag}</span>`).join('')}
-                        </div>
-                        <div class="game-card-actions">
-                            ${actions}
-                        </div>
-                    </div>
-                `;
-
-                grid.appendChild(card);
-            });
-        }
-
-        // 게임 열기
-        function openGame(gameId) {
-            const game = games.find(g => g.id === gameId);
-            if (!game) return;
-
-            // 웹 플레이가 가능한 경우만 모달 열기
-            if (game.playType === 'web' || game.playType === 'both') {
-                const modal = document.getElementById('gameModal');
-                const frame = document.getElementById('gameFrame');
-                const title = document.getElementById('modalTitle');
-
-                title.textContent = game.title;
-                frame.src = game.webPath;
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-
-                // URL 해시 업데이트
-                window.location.hash = gameId;
-            }
-        }
-
-        // 게임 닫기
-        function closeGame() {
-            const modal = document.getElementById('gameModal');
-            const frame = document.getElementById('gameFrame');
-
-            modal.classList.remove('active');
-            frame.src = '';
-            document.body.style.overflow = '';
-            
-            // URL 해시 제거
-            history.pushState(null, null, window.location.pathname);
-        }
-
-        // 전체화면
-        function toggleFullscreen() {
-            const frame = document.getElementById('gameFrame');
-            if (!document.fullscreenElement) {
-                frame.requestFullscreen().catch(err => {
-                    console.error('전체화면 오류:', err);
-                });
-            } else {
-                document.exitFullscreen();
-            }
-        }
-
-        // URL 해시에서 게임 열기
-        function updateURLFromHash() {
-            const hash = window.location.hash.slice(1);
-            if (hash) {
-                const game = games.find(g => g.id === hash);
-                if (game) {
-                    openGame(game);
-                }
-            }
-        }
-
-        // 필터 버튼
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.dataset.filter;
-                renderGames();
-            });
-        });
-
-        // 모달 컨트롤
-        document.getElementById('closeBtn').addEventListener('click', closeGame);
-        document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
-        
-        document.getElementById('gameModal').addEventListener('click', (e) => {
-            if (e.target.id === 'gameModal') {
-                closeGame();
-            }
-        });
-
-        // ESC 키로 닫기
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeGame();
-            }
-        });
-
-        // 해시 변경 감지
-        window.addEventListener('hashchange', updateURLFromHash);
-
-        // 초기 로드
-        loadGames();
-    </script>
+<script src="games-pixel.js"></script>
 </body>
 </html>

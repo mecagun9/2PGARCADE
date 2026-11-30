@@ -1,0 +1,111 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "2P 게임 아케이드" [ref=e4] [cursor=pointer]:
+        - /url: index.html
+        - generic [ref=e5]: 2P
+        - text: 게임 아케이드
+      - navigation [ref=e6]:
+        - link "행사 소개" [ref=e7] [cursor=pointer]:
+          - /url: index.html
+        - link "2025년" [ref=e8] [cursor=pointer]:
+          - /url: 2025.html
+        - link "2024년" [ref=e9] [cursor=pointer]:
+          - /url: 2024.html
+        - link "게임 아카이브" [ref=e10] [cursor=pointer]:
+          - /url: games.html
+        - link "공모전" [ref=e11] [cursor=pointer]:
+          - /url: contest-144mb.html
+        - link "📷 인스타그램" [ref=e12] [cursor=pointer]:
+          - /url: https://www.instagram.com/2pgamearcade
+        - link "ABOUT" [ref=e13] [cursor=pointer]:
+          - /url: about.html
+  - generic [ref=e14]:
+    - heading "🎮 게임 아카이브" [level=1] [ref=e15]
+    - paragraph [ref=e16]: 2P 게임 아케이드에서 출품된 게임들을 브라우저에서 직접 플레이해보세요!
+  - generic [ref=e17]:
+    - button "전체" [ref=e18] [cursor=pointer]
+    - button "🎮 웹 게임" [ref=e19] [cursor=pointer]
+    - button "💾 Windows" [ref=e20] [cursor=pointer]
+    - button "2025년" [ref=e21] [cursor=pointer]
+    - button "데모" [ref=e22] [cursor=pointer]
+  - generic [ref=e24]:
+    - generic [ref=e25] [cursor=pointer]:
+      - generic [ref=e26]: 🎮 바로 플레이
+      - img "바운스 데모 (웹)" [ref=e27]
+      - generic [ref=e28]:
+        - heading "바운스 데모 (웹)" [level=3] [ref=e29]
+        - generic [ref=e30]: 샘플 · 데모 2025
+        - paragraph [ref=e31]: 브라우저에서 바로 플레이할 수 있는 HTML5 게임 데모입니다.
+        - generic [ref=e32]:
+          - generic [ref=e33]: 액션
+          - generic [ref=e34]: 데모
+          - generic [ref=e35]: 웹
+        - button "🎮 플레이" [ref=e37]
+    - generic [ref=e38] [cursor=pointer]:
+      - generic [ref=e39]: 🎮 바로 플레이
+      - img "퍼즐 데모 (웹)" [ref=e40]
+      - generic [ref=e41]:
+        - heading "퍼즐 데모 (웹)" [level=3] [ref=e42]
+        - generic [ref=e43]: 샘플 · 데모 2025
+        - paragraph [ref=e44]: 브라우저에서 바로 플레이할 수 있는 HTML5 퍼즐 게임입니다.
+        - generic [ref=e45]:
+          - generic [ref=e46]: 퍼즐
+          - generic [ref=e47]: 데모
+          - generic [ref=e48]: 웹
+        - button "🎮 플레이" [ref=e50]
+    - generic [ref=e51] [cursor=pointer]:
+      - generic [ref=e52]: 💾 다운로드
+      - img "샘플 Windows 게임" [ref=e53]
+      - generic [ref=e54]:
+        - heading "샘플 Windows 게임" [level=3] [ref=e55]
+        - generic [ref=e56]: 샘플 · 데모 2025
+        - paragraph [ref=e57]: Windows용 실행 파일 게임입니다. 다운로드 후 압축을 풀고 .exe 파일을 실행하세요.
+        - generic [ref=e58]:
+          - generic [ref=e59]: 액션
+          - generic [ref=e60]: 데모
+          - generic [ref=e61]: Windows
+        - link "💾 Windows 다운로드 (45MB)" [ref=e63]:
+          - /url: https://github.com/owner/repo/releases/download/v1.0/sample-game.zip
+    - generic [ref=e64] [cursor=pointer]:
+      - generic [ref=e65]: 🎮💾 웹+다운
+      - img "하이브리드 데모" [ref=e66]
+      - generic [ref=e67]:
+        - heading "하이브리드 데모" [level=3] [ref=e68]
+        - generic [ref=e69]: 샘플 · 데모 2025
+        - paragraph [ref=e70]: 웹 버전과 Windows 다운로드 버전 모두 제공하는 게임입니다.
+        - generic [ref=e71]:
+          - generic [ref=e72]: 액션
+          - generic [ref=e73]: 데모
+          - generic [ref=e74]: 웹
+          - generic [ref=e75]: Windows
+        - generic [ref=e76]:
+          - button "🎮 플레이" [ref=e77]
+          - link "💾 Windows 다운로드 (80MB)" [ref=e78]:
+            - /url: https://example.com/game.zip
+  - contentinfo [ref=e79]:
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]: 2P 게임 아케이드
+        - paragraph [ref=e83]: 함께 플레이하는 즐거움, 협력과 경쟁이 만드는 새로운 경험
+      - generic [ref=e84]:
+        - heading "링크" [level=4] [ref=e85]
+        - list [ref=e86]:
+          - listitem [ref=e87]:
+            - link "행사 소개" [ref=e88] [cursor=pointer]:
+              - /url: index.html
+          - listitem [ref=e89]:
+            - link "게임 아카이브" [ref=e90] [cursor=pointer]:
+              - /url: games.html
+          - listitem [ref=e91]:
+            - link "공모전" [ref=e92] [cursor=pointer]:
+              - /url: contest-144mb.html
+      - generic [ref=e93]:
+        - heading "소셜" [level=4] [ref=e94]
+        - list [ref=e95]:
+          - listitem [ref=e96]:
+            - link "인스타그램" [ref=e97] [cursor=pointer]:
+              - /url: https://www.instagram.com/2pgamearcade
+    - generic [ref=e98]:
+      - generic [ref=e99]: © 2025 2P 게임 아케이드
+      - generic [ref=e100]: made by mecagun / ji soo
