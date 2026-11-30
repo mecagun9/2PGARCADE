@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1.44MB 아케이드 시안 C</title>
+<title>게임 아카이브 - 2P 게임 아케이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -152,8 +152,8 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 <body>
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><canvas id="logo" width="40" height="42" aria-hidden="true"></canvas>1.44MB 아케이드</a>
-    <div class="links"><a href="#about">공모전 소개</a><a href="#album">출품작 앨범</a><a href="#foot">문의</a></div>
+    <a class="logo" href="index.html"><canvas id="logo" width="40" height="42" aria-hidden="true"></canvas>2P 게임 아케이드</a>
+    <div class="links"><a href="index.html">행사 소개</a><a href="2025.html">2025년</a><a href="2024.html">2024년</a><a href="games.html">게임 아카이브</a><a href="#about">공모전 소개</a><a href="#album">출품작 앨범</a></div>
   </div>
 </nav>
 
@@ -230,7 +230,7 @@ dialog[open] .win{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 /* ---------- 데이터 (샘플) ---------- */
 const FULL=1474560,HALF=737280;
 const CON={c1:{n:'제1회 1.44MB 공모전',s:'제1회',y:'2023',lim:FULL,cnt:34,col:'#ff5b3a'},c2:{n:'제2회 1.44MB 공모전',s:'제2회',y:'2024',lim:FULL,cnt:31,col:'#49b6ff'},c3:{n:'제3회 1.44MB 공모전',s:'제3회',y:'2025',lim:FULL,cnt:29,col:'#ffc23d'},m:{n:'720KB 번외전',s:'720KB 번외전',y:'2023–25',lim:HALF,cnt:6,col:'#5fd3a8'}};
-const G=[
+let G=[
  {id:'tug',t:'줄다리기 왕',team:'팀 고무줄',y:2023,c:'c1',g:'스포츠',b:1174520,web:0,exe:1,col:'#ff5b3a',bg:'#ffe2b8',d:'버튼을 번갈아 연타해 밧줄을 끌어오는 게임이에요. 마지막 10초에는 바람이 불어요.',k1:'A·D 번갈아 연타',k2:'←·→ 번갈아 연타'},
  {id:'tank',t:'두 개의 탱크',team:'스튜디오 8비트밥',y:2023,c:'c1',g:'슈팅',b:1003904,web:1,exe:1,col:'#3b2440',bg:'#cfe6c4',d:'부서지는 벽돌 미로에서 포탄을 튕겨 상대 탱크를 맞혀요. 맵이 매판 새로 만들어져요.',k1:'WASD 이동 · F 발사',k2:'방향키 이동 · L 발사'},
  {id:'jelly',t:'젤리 레이스',team:'말랑공방',y:2023,c:'m',g:'레이싱',b:716800,web:1,exe:0,col:'#5fd3a8',bg:'#fff0c8',d:'출렁이는 젤리 자동차로 좁은 코스를 달려요. 부딪히면 차가 늘어나요.',k1:'W 가속 · A·D 조향',k2:'↑ 가속 · ←·→ 조향'},
@@ -541,15 +541,23 @@ x.fillStyle='#ff6a4a';x.fillRect(6,Math.round(s.a),4,20);x.fillStyle='#5cc4ff';x
 x.fillStyle='#ffe08a';x.font='10px monospace';x.textAlign='center';x.fillText(s.p,66,12);x.fillText(s.q,94,12);requestAnimationFrame(f)}f();focus();
 <\/script></body></html>`}
 function play(g){
+  const hasRealGame=g.web===1;
+  const gamePath=hasRealGame?`games/${g.id}/index.html`:'';
+  const keyHint=hasRealGame?`<div class="keys"><div><b>1P</b>${esc(g.k1)}</div><div><b>2P</b>${esc(g.k2)}</div></div>`:`<div class="keys"><div><b>1P</b>W·S 또는 화면 왼쪽을 끌기</div><div><b>2P</b>↑·↓ 또는 화면 오른쪽을 끌기</div></div>`;
+  const hint=hasRealGame?`<p class="hint">게임 화면을 한 번 눌러야 키보드가 먹어요.</p>`:`<p class="hint">샘플 게임이에요. 실제 사이트에서는 이 iframe에 출품작의 웹 빌드(games/${esc(g.id)}/index.html)가 열려요. 게임 화면을 한 번 눌러야 키보드가 먹어요.</p>`;
   $('#pwin').innerHTML=`<div class="tb" style="--c:#120a17"><span>${esc(g.t)} · 웹 플레이</span><button class="x" id="pclose" aria-label="닫기">×</button></div>
-  <div class="pb"><iframe id="frame" title="${esc(g.t)} 웹 빌드" sandbox="allow-scripts"></iframe>
-  <div class="keys"><div><b>1P</b>W·S 또는 화면 왼쪽을 끌기</div><div><b>2P</b>↑·↓ 또는 화면 오른쪽을 끌기</div></div>
-  <p class="hint">샘플 게임이에요. 실제 사이트에서는 이 iframe에 출품작의 웹 빌드(games/${esc(g.id)}/index.html)가 열려요. 게임 화면을 한 번 눌러야 키보드가 먹어요.</p></div>`;
-  $('#frame').srcdoc=gameDoc(g);pl.showModal();$('#pclose').onclick=()=>pl.close();
+  <div class="pb"><iframe id="frame" title="${esc(g.t)} 웹 빌드" sandbox="allow-scripts" ${hasRealGame?`src="${gamePath}"`:''}></iframe>
+  ${keyHint}
+  ${hint}</div>`;
+  if(!hasRealGame)$('#frame').srcdoc=gameDoc(g);
+  pl.showModal();$('#pclose').onclick=()=>pl.close();
 }
 pl.addEventListener('close',()=>{$('#pwin').innerHTML=''});
 
-render();fromHash();
+fetch('games.json').then(r=>r.json()).then(data=>{
+  G=data;
+  render();fromHash();
+}).catch(e=>{console.error('게임 데이터 로드 실패:',e)});
 }
 </script>
 </body>
