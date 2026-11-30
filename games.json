@@ -1,0 +1,57 @@
+[
+  {
+    "id": "bounce-demo",
+    "title": "바운스 데모 (웹)",
+    "author": "샘플",
+    "contest": "데모",
+    "year": "2025",
+    "description": "브라우저에서 바로 플레이할 수 있는 HTML5 게임 데모입니다.",
+    "thumbnail": "assets/game1.jpg",
+    "playType": "web",
+    "webPath": "games/bounce-demo/index.html",
+    "tags": ["액션", "데모", "웹"],
+    "award": null
+  },
+  {
+    "id": "puzzle-demo",
+    "title": "퍼즐 데모 (웹)",
+    "author": "샘플",
+    "contest": "데모",
+    "year": "2025",
+    "description": "브라우저에서 바로 플레이할 수 있는 HTML5 퍼즐 게임입니다.",
+    "thumbnail": "assets/game2.jpg",
+    "playType": "web",
+    "webPath": "games/puzzle-demo/index.html",
+    "tags": ["퍼즐", "데모", "웹"],
+    "award": null
+  },
+  {
+    "id": "sample-windows-game",
+    "title": "샘플 Windows 게임",
+    "author": "샘플",
+    "contest": "데모",
+    "year": "2025",
+    "description": "Windows용 실행 파일 게임입니다. 다운로드 후 압축을 풀고 .exe 파일을 실행하세요.",
+    "thumbnail": "assets/game3.jpg",
+    "playType": "download",
+    "downloadUrl": "https://github.com/owner/repo/releases/download/v1.0/sample-game.zip",
+    "downloadSize": "45MB",
+    "tags": ["액션", "데모", "Windows"],
+    "award": null
+  },
+  {
+    "id": "hybrid-demo",
+    "title": "하이브리드 데모",
+    "author": "샘플",
+    "contest": "데모",
+    "year": "2025",
+    "description": "웹 버전과 Windows 다운로드 버전 모두 제공하는 게임입니다.",
+    "thumbnail": "assets/game4.jpg",
+    "playType": "both",
+    "webPath": "games/bounce-demo/index.html",
+    "downloadUrl": "https://example.com/game.zip",
+    "downloadSize": "80MB",
+    "tags": ["액션", "데모", "웹", "Windows"],
+    "award": null
+  }
+]

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 아카이브 - 2P 게임 아케이드</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 게임 아카이브 전용 스타일 */
+        .archive-hero {
+            background: linear-gradient(180deg, var(--blue-50) 0%, #FFFFFF 100%);
+            padding: 48px 24px;
+            text-align: center;
+            border-bottom: 2px solid var(--blue-100);
+        }
+        
+        .archive-hero h1 {
+            font-family: var(--pixel);
+            font-size: clamp(32px, 5vw, 48px);
+            color: var(--blue-700);
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .archive-hero p {
+            font-size: 16px;
+            color: var(--ink-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 필터 */
+        .filters {
+            max-width: 1200px;
+            margin: 32px auto;
+            padding: 0 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            font-family: var(--pixel);
+            font-size: 12px;
+            padding: 8px 16px;
+            border: 2px solid var(--blue-100);
+            background: white;
+            color: var(--blue-700);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue-600);
+            background: var(--blue-50);
+        }
+
+        .filter-btn.active {
+            background: var(--blue-600);
+            color: white;
+            border-color: var(--blue-600);
+        }
+
+        /* 게임 그리드 */
+        .games-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: white;
+            border: 2px solid var(--blue-100);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--blue-600);
+        }
+
+        .game-card-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: var(--blue-50);
+            display: block;
+        }
+
+        .game-card-body {
+            padding: 20px;
+        }
+
+        .game-card-title {
+            font-family: var(--pixel);
+            font-size: 18px;
+            color: var(--blue-700);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .game-card-meta {
+            font-size: 13px;
+            color: var(--ink-500);
+            margin-bottom: 12px;
+        }
+
+        .game-card-desc {
+            font-size: 14px;
+            color: var(--ink-700);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .game-card-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .game-tag {
+            font-size: 11px;
+            font-family: var(--pixel);
+            padding: 4px 10px;
+            background: var(--blue-50);
+            color: var(--blue-600);
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .play-type-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-family: var(--pixel);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .play-type-badge.web {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .play-type-badge.download {
+            background: var(--blue-600);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 91, 172, 0.4);
+        }
+
+        .play-type-badge.both {
+            background: linear-gradient(135deg, #10b981 0%, var(--blue-600) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 91, 172, 0.4);
+        }
+
+        .award-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gold-500);
+            color: var(--blue-700);
+            font-family: var(--pixel);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .game-card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--pixel);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .action-btn.play {
+            background: #10b981;
+            color: white;
+        }
+
+        .action-btn.play:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .action-btn.download {
+            background: var(--blue-600);
+            color: white;
+        }
+
+        .action-btn.download:hover {
+            background: var(--blue-700);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 모달 플레이어 */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--blue-600);
+            color: white;
+        }
+
+        .modal-title {
+            font-family: var(--pixel);
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .modal-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-btn:hover {
+            background: var(--gold-500);
+            color: var(--blue-700);
+        }
+
+        .modal-body {
+            flex: 1;
+            position: relative;
+            background: #000;
+        }
+
+        .game-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* 빈 상태 */
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+            color: var(--ink-500);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                max-height: 100vh;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .modal {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 상단 네비게이션 -->
+    <header class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html" class="brand">
+                <span class="badge-2p">2P</span>
+                게임 아케이드
+            </a>
+            <nav class="primary">
+                <a href="index.html">행사 소개</a>
+                <a href="2025.html">2025년</a>
+                <a href="2024.html">2024년</a>
+                <a href="games.html" class="active">게임 아카이브</a>
+                <a href="contest-144mb.html">공모전</a>
+                <a href="https://www.instagram.com/2pgamearcade" target="_blank">📷 인스타그램</a>
+                <a href="about.html">ABOUT</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 히어로 -->
+    <section class="archive-hero">
+        <h1>🎮 게임 아카이브</h1>
+        <p>2P 게임 아케이드에서 출품된 게임들을 브라우저에서 직접 플레이해보세요!</p>
+    </section>
+
+    <!-- 필터 (옵션) -->
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="웹">🎮 웹 게임</button>
+        <button class="filter-btn" data-filter="Windows">💾 Windows</button>
+        <button class="filter-btn" data-filter="2025">2025년</button>
+        <button class="filter-btn" data-filter="데모">데모</button>
+    </div>
+
+    <!-- 게임 그리드 -->
+    <div class="games-container">
+        <div class="games-grid" id="gamesGrid">
+            <!-- 여기에 게임 카드가 동적으로 추가됩니다 -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon">🎮</div>
+            <p>선택한 필터에 해당하는 게임이 없습니다.</p>
+        </div>
+    </div>
+
+    <!-- 게임 플레이 모달 -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">게임</h2>
+                <div class="modal-controls">
+                    <button class="modal-btn" id="fullscreenBtn" title="전체화면">⛶</button>
+                    <button class="modal-btn" id="closeBtn" title="닫기">✕</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <iframe class="game-frame" id="gameFrame" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-inner">
+            <div class="brand-block">
+                <div class="brand-name">2P 게임 아케이드</div>
+                <p>함께 플레이하는 즐거움, 협력과 경쟁이 만드는 새로운 경험</p>
+            </div>
+            <div>
+                <h4>링크</h4>
+                <ul>
+                    <li><a href="index.html">행사 소개</a></li>
+                    <li><a href="games.html">게임 아카이브</a></li>
+                    <li><a href="contest-144mb.html">공모전</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>소셜</h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/2pgamearcade" target="_blank">인스타그램</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 2P 게임 아케이드</span>
+            <span>made by mecagun / ji soo</span>
+        </div>
+    </footer>
+
+    <script>
+        let games = [];
+        let currentFilter = 'all';
+
+        // 게임 데이터 로드
+        async function loadGames() {
+            try {
+                const response = await fetch('games.json');
+                games = await response.json();
+                renderGames();
+                updateURLFromHash();
+            } catch (error) {
+                console.error('게임 데이터 로드 실패:', error);
+            }
+        }
+
+        // 게임 카드 렌더링
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            const filteredGames = currentFilter === 'all' 
+                ? games 
+                : games.filter(game => 
+                    game.year === currentFilter || 
+                    game.contest === currentFilter ||
+                    game.tags.includes(currentFilter)
+                );
+
+            if (filteredGames.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+            grid.innerHTML = '';
+
+            filteredGames.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+
+                // 플레이 타입 뱃지
+                let playTypeBadge = '';
+                if (game.playType === 'web') {
+                    playTypeBadge = '<div class="play-type-badge web">🎮 바로 플레이</div>';
+                } else if (game.playType === 'download') {
+                    playTypeBadge = '<div class="play-type-badge download">💾 다운로드</div>';
+                } else if (game.playType === 'both') {
+                    playTypeBadge = '<div class="play-type-badge both">🎮💾 웹+다운</div>';
+                }
+
+                // 수상 뱃지
+                const awardBadge = game.award 
+                    ? `<div class="award-badge">${game.award}</div>` 
+                    : '';
+
+                // 액션 버튼
+                let actions = '';
+                if (game.playType === 'web' || game.playType === 'both') {
+                    actions += `<button class="action-btn play" onclick="event.stopPropagation(); openGame('${game.id}')">🎮 플레이</button>`;
+                }
+                if (game.playType === 'download' || game.playType === 'both') {
+                    const sizeInfo = game.downloadSize ? ` (${game.downloadSize})` : '';
+                    actions += `<a class="action-btn download" href="${game.downloadUrl}" onclick="event.stopPropagation()" target="_blank" rel="noopener noreferrer">💾 Windows 다운로드${sizeInfo}</a>`;
+                }
+
+                card.innerHTML = `
+                    ${playTypeBadge}
+                    ${awardBadge}
+                    <img src="${game.thumbnail}" alt="${game.title}" class="game-card-thumb" onerror="this.src='assets/game1.jpg'">
+                    <div class="game-card-body">
+                        <h3 class="game-card-title">${game.title}</h3>
+                        <div class="game-card-meta">${game.author} · ${game.contest} ${game.year}</div>
+                        <p class="game-card-desc">${game.description}</p>
+                        <div class="game-card-tags">
+                            ${game.tags.map(tag => `<span class="game-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="game-card-actions">
+                            ${actions}
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // 게임 열기
+        function openGame(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+
+            // 웹 플레이가 가능한 경우만 모달 열기
+            if (game.playType === 'web' || game.playType === 'both') {
+                const modal = document.getElementById('gameModal');
+                const frame = document.getElementById('gameFrame');
+                const title = document.getElementById('modalTitle');
+
+                title.textContent = game.title;
+                frame.src = game.webPath;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                // URL 해시 업데이트
+                window.location.hash = gameId;
+            }
+        }
+
+        // 게임 닫기
+        function closeGame() {
+            const modal = document.getElementById('gameModal');
+            const frame = document.getElementById('gameFrame');
+
+            modal.classList.remove('active');
+            frame.src = '';
+            document.body.style.overflow = '';
+            
+            // URL 해시 제거
+            history.pushState(null, null, window.location.pathname);
+        }
+
+        // 전체화면
+        function toggleFullscreen() {
+            const frame = document.getElementById('gameFrame');
+            if (!document.fullscreenElement) {
+                frame.requestFullscreen().catch(err => {
+                    console.error('전체화면 오류:', err);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // URL 해시에서 게임 열기
+        function updateURLFromHash() {
+            const hash = window.location.hash.slice(1);
+            if (hash) {
+                const game = games.find(g => g.id === hash);
+                if (game) {
+                    openGame(game);
+                }
+            }
+        }
+
+        // 필터 버튼
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderGames();
+            });
+        });
+
+        // 모달 컨트롤
+        document.getElementById('closeBtn').addEventListener('click', closeGame);
+        document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+        
+        document.getElementById('gameModal').addEventListener('click', (e) => {
+            if (e.target.id === 'gameModal') {
+                closeGame();
+            }
+        });
+
+        // ESC 키로 닫기
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeGame();
+            }
+        });
+
+        // 해시 변경 감지
+        window.addEventListener('hashchange', updateURLFromHash);
+
+        // 초기 로드
+        loadGames();
+    </script>
+</body>
+</html>
