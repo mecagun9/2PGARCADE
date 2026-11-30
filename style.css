@@ -563,6 +563,41 @@ section.block.alt {
   color: var(--blue-700);
 }
 
+/* 공사중 게임 카드 */
+.game-card.wip {
+  opacity: 0.7;
+}
+.game-card.wip .wip-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      #ffd700,
+      #ffd700 20px,
+      #2b1a2e 20px,
+      #2b1a2e 40px
+    );
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.game-card.wip .wip-placeholder::after {
+  content: '🚧';
+  font-size: 48px;
+  position: absolute;
+}
+.game-card.wip h3 {
+  color: var(--ink-500);
+  font-style: italic;
+}
+.game-card.wip p {
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
 /* ============================================
    공모전 포스터 (contest 페이지 용)
    ============================================ */
