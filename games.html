@@ -5,28 +5,125 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게임 아카이브 - 2P 게임 아케이드</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/fonts-archive/DungGeunMo@latest/DungGeunMo.css" rel="stylesheet">
     <style>
-        /* 게임 아카이브 전용 스타일 */
-        .archive-hero {
-            background: linear-gradient(180deg, var(--blue-50) 0%, #FFFFFF 100%);
-            padding: 48px 24px;
+        /* 레트로 아케이드 스타일 */
+        :root {
+            --neon-magenta: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-yellow: #ffff00;
+            --neon-pink: #ff1493;
+            --neon-green: #39ff14;
+            --arcade-bg: #0a0014;
+            --arcade-dark: #1a0033;
+            --arcade-purple: #2d1b4e;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            41%, 43%, 45% { opacity: 0.92; }
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 8px currentColor); }
+            50% { filter: drop-shadow(0 0 16px currentColor); }
+        }
+        
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        @keyframes coin-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        
+        body.arcade-page {
+            background: var(--arcade-bg);
+            color: var(--neon-cyan);
+            font-family: 'DungGeunMo', monospace;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            body.arcade-page::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background: repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    rgba(0, 255, 255, 0.03) 1px,
+                    transparent 2px,
+                    transparent 4px
+                );
+                pointer-events: none;
+                z-index: 1;
+                animation: flicker 3s infinite;
+            }
+        }
+        
+        body.arcade-page::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 0, 20, 0.6) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .arcade-hero {
+            background: 
+                linear-gradient(180deg, var(--arcade-purple) 0%, var(--arcade-bg) 100%);
+            padding: 60px 24px;
             text-align: center;
-            border-bottom: 2px solid var(--blue-100);
+            border-bottom: 3px solid var(--neon-magenta);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+            position: relative;
+            z-index: 2;
         }
         
-        .archive-hero h1 {
-            font-family: var(--pixel);
-            font-size: clamp(32px, 5vw, 48px);
-            color: var(--blue-700);
-            margin-bottom: 16px;
-            letter-spacing: 1px;
+        .arcade-hero::before {
+            content: '▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼';
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--neon-yellow);
+            font-size: 12px;
+            letter-spacing: 8px;
+            opacity: 0.6;
         }
         
-        .archive-hero p {
-            font-size: 16px;
-            color: var(--ink-500);
+        .arcade-hero h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(24px, 5vw, 48px);
+            color: var(--neon-magenta);
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 10px var(--neon-magenta),
+                0 0 20px var(--neon-magenta),
+                0 0 30px var(--neon-magenta);
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .arcade-hero h1 {
+                animation: glow-pulse 2s ease-in-out infinite;
+            }
+        }
+        
+        .arcade-hero p {
+            font-size: 14px;
+            color: var(--neon-cyan);
             max-width: 600px;
             margin: 0 auto;
+            line-height: 1.8;
+            text-shadow: 0 0 8px var(--neon-cyan);
         }
 
         /* 필터 */
@@ -38,29 +135,35 @@
             gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
+            position: relative;
+            z-index: 2;
         }
 
         .filter-btn {
-            font-family: var(--pixel);
-            font-size: 12px;
-            padding: 8px 16px;
-            border: 2px solid var(--blue-100);
-            background: white;
-            color: var(--blue-700);
-            border-radius: var(--radius-sm);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            padding: 10px 16px;
+            border: 2px solid var(--neon-cyan);
+            background: var(--arcade-dark);
+            color: var(--neon-cyan);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
         }
 
         .filter-btn:hover {
-            border-color: var(--blue-600);
-            background: var(--blue-50);
+            background: var(--arcade-purple);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-2px);
         }
 
         .filter-btn.active {
-            background: var(--blue-600);
-            color: white;
-            border-color: var(--blue-600);
+            background: var(--neon-cyan);
+            color: var(--arcade-bg);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px var(--neon-cyan);
         }
 
         /* 게임 그리드 */
@@ -68,36 +171,64 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 40px 24px 80px;
+            position: relative;
+            z-index: 2;
         }
 
         .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
         }
 
         .game-card {
-            background: white;
-            border: 2px solid var(--blue-100);
-            border-radius: var(--radius-md);
+            background: 
+                linear-gradient(135deg, var(--arcade-purple) 0%, var(--arcade-dark) 100%);
+            border: 3px solid var(--neon-magenta);
             overflow: hidden;
             transition: all 0.3s ease;
-            cursor: pointer;
             position: relative;
+            box-shadow: 
+                0 0 20px rgba(255, 0, 255, 0.3),
+                inset 0 0 20px rgba(255, 0, 255, 0.1);
+        }
+        
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-magenta), var(--neon-cyan), var(--neon-yellow), var(--neon-magenta));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .game-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--blue-600);
+            transform: translateY(-8px);
+            border-color: var(--neon-cyan);
+            box-shadow: 
+                0 0 40px var(--neon-cyan),
+                0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .game-card:hover::before {
+                opacity: 1;
+                animation: glow-pulse 1.5s ease-in-out infinite;
+            }
         }
 
         .game-card-thumb {
             width: 100%;
             aspect-ratio: 16 / 10;
             object-fit: cover;
-            background: var(--blue-50);
+            background: var(--arcade-bg);
             display: block;
+            border-bottom: 2px solid var(--neon-cyan);
+            filter: brightness(0.9) contrast(1.1);
         }
 
         .game-card-body {
@@ -105,24 +236,28 @@
         }
 
         .game-card-title {
-            font-family: var(--pixel);
-            font-size: 18px;
-            color: var(--blue-700);
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: var(--neon-yellow);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            line-height: 1.6;
+            text-shadow: 0 0 10px var(--neon-yellow);
         }
 
         .game-card-meta {
-            font-size: 13px;
-            color: var(--ink-500);
+            font-size: 11px;
+            color: var(--neon-cyan);
             margin-bottom: 12px;
+            opacity: 0.8;
         }
 
         .game-card-desc {
-            font-size: 14px;
-            color: var(--ink-700);
-            line-height: 1.6;
+            font-size: 12px;
+            color: var(--neon-cyan);
+            line-height: 1.8;
             margin-bottom: 12px;
+            opacity: 0.9;
         }
 
         .game-card-tags {
@@ -132,59 +267,74 @@
         }
 
         .game-tag {
-            font-size: 11px;
-            font-family: var(--pixel);
-            padding: 4px 10px;
-            background: var(--blue-50);
-            color: var(--blue-600);
-            border-radius: 4px;
-            letter-spacing: 0.5px;
+            font-size: 9px;
+            font-family: 'Press Start 2P', monospace;
+            padding: 6px 10px;
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .play-type-badge {
             position: absolute;
-            top: 12px;
-            left: 12px;
-            font-family: var(--pixel);
-            font-size: 11px;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-weight: bold;
+            top: 16px;
+            left: 16px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            padding: 8px 12px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
         }
 
         .play-type-badge.web {
-            background: #10b981;
-            color: white;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            background: rgba(57, 255, 20, 0.2);
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green);
+            text-shadow: 0 0 8px var(--neon-green);
         }
 
         .play-type-badge.download {
-            background: var(--blue-600);
-            color: white;
-            box-shadow: 0 4px 12px rgba(0, 91, 172, 0.4);
+            background: rgba(0, 255, 255, 0.2);
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
         }
 
         .play-type-badge.both {
-            background: linear-gradient(135deg, #10b981 0%, var(--blue-600) 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(0, 91, 172, 0.4);
+            background: rgba(255, 0, 255, 0.2);
+            color: var(--neon-magenta);
+            border: 2px solid var(--neon-magenta);
+            box-shadow: 0 0 20px var(--neon-magenta);
+            text-shadow: 0 0 8px var(--neon-magenta);
         }
 
         .award-badge {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--gold-500);
-            color: var(--blue-700);
-            font-family: var(--pixel);
-            font-size: 11px;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 0, 0.2);
+            color: var(--neon-yellow);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            padding: 8px 12px;
+            border: 2px solid var(--neon-yellow);
+            box-shadow: 0 0 20px var(--neon-yellow);
+            text-shadow: 0 0 8px var(--neon-yellow);
+            z-index: 10;
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .award-badge {
+                animation: coin-bounce 1s ease-in-out infinite;
+            }
         }
 
         .game-card-actions {
@@ -195,48 +345,67 @@
 
         .action-btn {
             flex: 1;
-            padding: 10px 16px;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: var(--pixel);
-            font-size: 12px;
+            padding: 12px 16px;
+            border: 2px solid;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
             text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-btn::before {
+            content: 'INSERT COIN';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .action-btn.play {
-            background: #10b981;
-            color: white;
+            background: rgba(57, 255, 20, 0.1);
+            color: var(--neon-green);
+            border-color: var(--neon-green);
+            text-shadow: 0 0 8px var(--neon-green);
         }
 
         .action-btn.play:hover {
-            background: #059669;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            background: var(--neon-green);
+            color: var(--arcade-bg);
+            box-shadow: 0 0 30px var(--neon-green);
+            text-shadow: none;
         }
 
         .action-btn.download {
-            background: var(--blue-600);
-            color: white;
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
         }
 
         .action-btn.download:hover {
-            background: var(--blue-700);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
+            background: var(--neon-cyan);
+            color: var(--arcade-bg);
+            box-shadow: 0 0 30px var(--neon-cyan);
+            text-shadow: none;
         }
 
-        /* 모달 플레이어 */
+        /* 모달 플레이어 - 아케이드 스크린 */
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(10, 0, 20, 0.95);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -248,15 +417,35 @@
         }
 
         .modal-content {
-            background: white;
-            border-radius: var(--radius-md);
+            background: var(--arcade-dark);
+            border: 4px solid var(--neon-magenta);
             width: 100%;
             max-width: 1200px;
             max-height: 90vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 
+                0 0 60px var(--neon-magenta),
+                inset 0 0 40px rgba(255, 0, 255, 0.2);
+            position: relative;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, 
+                var(--neon-magenta) 0%, 
+                var(--neon-cyan) 25%, 
+                var(--neon-yellow) 50%, 
+                var(--neon-cyan) 75%, 
+                var(--neon-magenta) 100%);
+            z-index: -1;
+            opacity: 0.5;
         }
 
         .modal-header {
@@ -264,14 +453,17 @@
             justify-content: space-between;
             align-items: center;
             padding: 16px 24px;
-            background: var(--blue-600);
-            color: white;
+            background: var(--arcade-purple);
+            border-bottom: 2px solid var(--neon-cyan);
         }
 
         .modal-title {
-            font-family: var(--pixel);
-            font-size: 20px;
-            letter-spacing: 1px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px var(--neon-yellow);
+            text-transform: uppercase;
         }
 
         .modal-controls {
@@ -280,29 +472,48 @@
         }
 
         .modal-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            width: 36px;
-            height: 36px;
-            border-radius: 6px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            width: 40px;
+            height: 40px;
             cursor: pointer;
-            font-size: 18px;
-            transition: all 0.2s ease;
+            font-size: 16px;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: 'Press Start 2P', monospace;
         }
 
         .modal-btn:hover {
-            background: var(--gold-500);
-            color: var(--blue-700);
+            background: var(--neon-cyan);
+            color: var(--arcade-bg);
+            box-shadow: 0 0 30px var(--neon-cyan);
         }
 
         .modal-body {
             flex: 1;
             position: relative;
             background: #000;
+            border: 8px solid var(--arcade-purple);
+            box-shadow: inset 0 0 40px rgba(255, 0, 255, 0.3);
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .modal-body::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    rgba(0, 255, 255, 0.05) 2px,
+                    transparent 4px
+                );
+                pointer-events: none;
+                z-index: 1;
+            }
         }
 
         .game-frame {
@@ -316,32 +527,79 @@
         .empty-state {
             text-align: center;
             padding: 80px 24px;
-            color: var(--ink-500);
+            color: var(--neon-cyan);
         }
 
         .empty-state-icon {
             font-size: 64px;
             margin-bottom: 16px;
+            filter: drop-shadow(0 0 20px var(--neon-cyan));
         }
 
+        /* 모바일 반응형 */
         @media (max-width: 768px) {
+            .arcade-hero h1 {
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+            
+            .arcade-hero p {
+                font-size: 12px;
+            }
+            
             .games-grid {
                 grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .filter-btn {
+                font-size: 8px;
+                padding: 8px 12px;
+            }
+            
+            .game-card-title {
+                font-size: 12px;
+            }
+            
+            .action-btn {
+                font-size: 8px;
+                padding: 10px 12px;
             }
 
             .modal-content {
                 max-height: 100vh;
                 height: 100vh;
-                border-radius: 0;
+                border: 2px solid var(--neon-magenta);
+            }
+            
+            .modal-title {
+                font-size: 10px;
+            }
+            
+            .modal-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
             }
 
             .modal {
                 padding: 0;
             }
+            
+            .modal-body {
+                border-width: 4px;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
-<body>
+<body class="arcade-page">
     <!-- 상단 네비게이션 -->
     <header class="top-nav">
         <div class="top-nav-inner">
@@ -362,9 +620,10 @@
     </header>
 
     <!-- 히어로 -->
-    <section class="archive-hero">
-        <h1>🎮 게임 아카이브</h1>
-        <p>2P 게임 아케이드에서 출품된 게임들을 브라우저에서 직접 플레이해보세요!</p>
+    <section class="arcade-hero">
+        <h1>◄ GAME ARCHIVE ►</h1>
+        <p>[ INSERT COIN TO START ]</p>
+        <p>2P 게임 아케이드에서 출품된 게임들을 브라우저에서 직접 플레이하거나 다운로드하세요!</p>
     </section>
 
     <!-- 필터 (옵션) -->
