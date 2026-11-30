@@ -337,16 +337,105 @@ footer a:hover {
 }
 
 /* ============================================
-   공사중 카드
+   게임 카드 (픽셀 스타일)
    ============================================ */
-.game-card.wip {
-  opacity: 0.75;
+.game-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.game-card {
   background: var(--card);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s ease;
   box-shadow: 
     0 -3px 0 0 var(--line),
     0 3px 0 0 var(--line),
     -3px 0 0 0 var(--line),
-    3px 0 0 0 var(--line);
+    3px 0 0 0 var(--line),
+    0 6px 0 0 rgba(43, 26, 46, .15);
+}
+
+.game-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 
+    0 -3px 0 0 var(--line),
+    0 3px 0 0 var(--line),
+    -3px 0 0 0 var(--line),
+    3px 0 0 0 var(--line),
+    2px 2px 0 0 var(--line),
+    4px 4px 0 0 rgba(43, 26, 46, .2);
+}
+
+.game-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+  box-shadow: 
+    0 -2px 0 0 var(--line),
+    0 2px 0 0 var(--line),
+    -2px 0 0 0 var(--line),
+    2px 0 0 0 var(--line);
+}
+
+.game-card h3 {
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 20px;
+  color: var(--ink);
+  margin: 14px 0 10px;
+}
+
+.game-card p {
+  font-size: 14px;
+  color: var(--mute);
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.game-card .steam-button {
+  display: inline-block;
+  background: var(--tom);
+  color: #fff;
+  padding: 10px 16px;
+  margin-top: 12px;
+  text-decoration: none;
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 15px;
+  transition: all 0.1s;
+  box-shadow: 
+    0 -2px 0 0 #2b1a2e,
+    0 2px 0 0 #2b1a2e,
+    -2px 0 0 0 #2b1a2e,
+    2px 0 0 0 #2b1a2e,
+    inset 0 -4px 0 0 rgba(0, 0, 0, .2);
+  transform: translateY(0);
+}
+
+.game-card .steam-button:hover {
+  transform: translateY(-2px);
+  background: var(--blu);
+  color: #14243a;
+}
+
+.game-card .steam-button:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0 -2px 0 0 #2b1a2e,
+    0 2px 0 0 #2b1a2e,
+    -2px 0 0 0 #2b1a2e,
+    2px 0 0 0 #2b1a2e,
+    inset 0 -1px 0 0 rgba(0, 0, 0, .2);
+}
+
+/* 공사중 카드 */
+.game-card.wip {
+  opacity: 0.75;
 }
 
 .game-card.wip .wip-placeholder {
@@ -365,6 +454,11 @@ footer a:hover {
   justify-content: center;
   position: relative;
   margin-bottom: 14px;
+  box-shadow: 
+    0 -2px 0 0 var(--line),
+    0 2px 0 0 var(--line),
+    -2px 0 0 0 var(--line),
+    2px 0 0 0 var(--line);
 }
 
 .game-card.wip .wip-placeholder::after {
@@ -420,6 +514,15 @@ footer a:hover {
     padding: 20px;
   }
   
+  .game-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  
+  .game-card {
+    padding: 16px;
+  }
+  
   section {
     padding: 40px 16px;
   }
@@ -439,5 +542,23 @@ footer a:hover {
     min-height: 44px;
     padding: 0 16px;
     font-size: 17px;
+  }
+  
+  .game-gallery {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .game-card {
+    padding: 16px;
+  }
+  
+  .game-card h3 {
+    font-size: 18px;
+  }
+  
+  .game-card .steam-button {
+    padding: 8px 14px;
+    font-size: 14px;
   }
 }
