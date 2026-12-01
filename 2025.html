@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.2">
-    <title>2025년 2P 게임 아케이드</title>
-    <link rel="stylesheet" href="pixel.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1a36">
+<title>2025년 2P 게임 아케이드</title>
+<link rel="stylesheet" href="pixel.css">
+<script src="pixel-logo.js" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="wrap">
-            <a href="index.html" class="logo">2P 게임 아케이드</a>
-            <div class="links">
-                <a href="contests.html">공모전</a>
-                <a href="events.html" class="active">행사</a>
-                <a href="games.html">게임 아카이브</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-        </div>
-    </nav>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html"><canvas id="logo" width="40" height="42" aria-hidden="true"></canvas>2P 게임 아케이드</a>
+    <div class="links"><a href="contests.html">공모전</a><a href="events.html" class="active">행사</a><a href="games.html">게임 아카이브</a><a href="about.html">ABOUT</a></div>
+  </div>
+</nav>
+
+<header class="band phero">
+  <div class="wrap">
+    <a class="crumb" href="events.html">← 행사 히스토리</a>
+    <h1><em>2025년</em> 참가 게임</h1>
+    <p>올해 2P 게임 아케이드에서 아래의 게임들을 같이 해봐요!</p>
+  </div>
+</header>
 
     <section class="band">
         <div class="wrap">
-            <h2>2025년 참가 게임</h2>
-            <p> 올해 2P 게임 아케이드에서 아래의 게임들을 같이 해봐요!</p>
-
             <div class="game-gallery">
             <!-- 17개 게임 카드 -->
             <div class="game-card">
@@ -143,20 +145,15 @@
                 <h3>준비 중인 게임</h3>
                 <p>공사중 — 곧 업데이트됩니다</p>
             </div>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <div class="wrap">
-            <div>
-                <b>2P 게임 아케이드</b>
-                <p style="margin-top:8px;">협력과 경쟁이 만드는 새로운 경험</p>
-            </div>
-            <div style="text-align:right;">
-                <p><a href="https://www.instagram.com/2pgamearcade" target="_blank">📷 Instagram</a></p>
-                <p style="margin-top:8px;">made by mecagun / ji soo</p>
-            </div>
-        </div>
-    </footer>
+<footer class="band">
+  <div class="wrap">
+    <div><b>2P 게임 아케이드</b><br>협력과 경쟁이 만드는 새로운 경험</div>
+    <div><a href="https://www.instagram.com/2pgamearcade/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/2PGAMEARCADE" target="_blank" rel="noopener">X(Twitter)</a><br>made by mecagun / ji soo</div>
+  </div>
+</footer>
 </body>
 </html>
