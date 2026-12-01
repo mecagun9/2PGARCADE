@@ -1,6 +1,6 @@
 /* ============================================
-   2P 게임 아케이드 - 픽셀 아카이브 디자인 시스템 (시안 C)
-   아이소메트릭 픽셀 디오라마 느낌
+   2P 게임 아케이드 - 픽셀 아카이브 디자인 시스템 (시안 C "방 한 칸 작업실")
+   기준 페이지: games.html — 이 파일의 값은 games.html과 똑같이 맞춘다.
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap');
@@ -26,8 +26,6 @@
 * {
   box-sizing: border-box;
   min-width: 0;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -44,10 +42,12 @@ body {
   word-break: keep-all;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
+
+a { color: inherit; }
 
 button, input, select {
   font: inherit;
@@ -76,6 +76,8 @@ h1 {
   margin-bottom: 16px;
 }
 
+h1 em { font-style: normal; color: var(--mus); }
+
 h2 {
   font-size: clamp(32px, 4vw, 46px);
   margin-bottom: 12px;
@@ -91,6 +93,8 @@ h3 {
   font-weight: 500;
 }
 
+.hint, .note { font-size: 13px; color: var(--mute); }
+
 /* ============================================
    레이아웃
    ============================================ */
@@ -104,9 +108,95 @@ h3 {
   padding-inline: max(5vw, 16px);
 }
 
-section {
-  padding: clamp(48px, 8vw, 96px) max(5vw, 16px);
+/* 한 톤 진한 살구색 띠 (games.html .album) */
+.album { background: var(--soft); }
+
+/* 섹션 머리: h2 + 머스터드 태그 (games.html .ahead) */
+.ahead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
 }
+
+.ahead h2 { margin-bottom: 8px; }
+
+/* ============================================
+   페이지 머리: 자두색 하늘 (games.html .hero와 같은 톤)
+   디더링 하늘을 계단식 띠 + 픽셀 별로 표현
+   ============================================ */
+.phero {
+  position: relative;
+  color: #f5e9df;
+  overflow: hidden;
+  padding-bottom: clamp(40px, 6vw, 80px);
+  background:
+    linear-gradient(#ebebd2 0 0) 7% 14% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 23% 32% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 38% 9% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 52% 26% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 67% 12% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 81% 36% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 93% 18% / 4px 4px no-repeat,
+    linear-gradient(#ebebd2 0 0) 14% 44% / 4px 4px no-repeat,
+    #2b1a36;
+}
+
+/* 아래쪽 디더링 띠: 4px 체커로 색이 한 칸씩 섞이는 하늘 (games.html 캔버스 하늘 흉내) */
+.phero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #3a2042 0 4px, transparent 4px 8px) 0 0 / 8px 4px repeat-x,
+    linear-gradient(90deg, #3a2042 0 4px, transparent 4px 8px) 4px 4px / 8px 4px repeat-x,
+    linear-gradient(90deg, #562a4e 0 4px, transparent 4px 8px) 0 64px / 8px 4px repeat-x,
+    linear-gradient(90deg, #562a4e 0 4px, transparent 4px 8px) 4px 68px / 8px 4px repeat-x,
+    linear-gradient(90deg, #7a3856 0 4px, transparent 4px 8px) 0 128px / 8px 4px repeat-x,
+    linear-gradient(90deg, #7a3856 0 4px, transparent 4px 8px) 4px 132px / 8px 4px repeat-x,
+    linear-gradient(#3a2042 0 0) 0 8px / 100% 64px no-repeat,
+    linear-gradient(#562a4e 0 0) 0 72px / 100% 64px no-repeat,
+    linear-gradient(#7a3856 0 0) 0 136px / 100% 64px no-repeat;
+}
+
+.phero .wrap { position: relative; }
+
+.phero h1 { color: #fff6ec; }
+
+.phero p, .phero .lead {
+  color: #e6d4dc;
+  font-size: 17px;
+  margin: 0 0 24px;
+  max-width: 32em;
+}
+
+.phero .crumb {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: #d9c3cf;
+  text-decoration: none;
+}
+
+.phero .crumb:hover { color: var(--mus); }
+
+/* 숫자 통계 (games.html .hstats) */
+.hstats { display: flex; gap: 28px; flex-wrap: wrap; }
+.hstats b {
+  display: block;
+  font-family: "Pixelify Sans", monospace;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1;
+  color: #fff;
+}
+.hstats span { font-size: 14px; color: #d9c3cf; }
 
 /* ============================================
    픽셀 테두리 (모서리를 한 칸씩 깎은 상자)
@@ -114,7 +204,27 @@ section {
 .pbox {
   position: relative;
   background: var(--card);
-  box-shadow: 
+  box-shadow:
+    0 -4px 0 0 var(--line),
+    0 4px 0 0 var(--line),
+    -4px 0 0 0 var(--line),
+    4px 0 0 0 var(--line),
+    0 12px 0 0 rgba(43, 26, 46, .18);
+}
+
+/* 글 상자 */
+.prose { padding: clamp(24px, 5vw, 48px); max-width: 860px; }
+.prose h3 { margin: 28px 0 12px; }
+.prose h3:first-child { margin-top: 0; }
+.prose p { margin: 0 0 14px; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* 사진·포스터 액자 */
+.frame {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  box-shadow:
     0 -4px 0 0 var(--line),
     0 4px 0 0 var(--line),
     -4px 0 0 0 var(--line),
@@ -139,7 +249,7 @@ section {
   font-size: 19px;
   background: var(--tom);
   color: #fff;
-  box-shadow: 
+  box-shadow:
     0 -3px 0 0 #2b1a2e,
     0 3px 0 0 #2b1a2e,
     -3px 0 0 0 #2b1a2e,
@@ -149,13 +259,11 @@ section {
   transition: transform .08s;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
+.btn:hover { transform: translateY(-2px); }
 
 .btn:active {
   transform: translateY(3px);
-  box-shadow: 
+  box-shadow:
     0 -3px 0 0 #2b1a2e,
     0 3px 0 0 #2b1a2e,
     -3px 0 0 0 #2b1a2e,
@@ -163,14 +271,29 @@ section {
     inset 0 -2px 0 0 rgba(0, 0, 0, .25);
 }
 
-.btn.b {
-  background: var(--blu);
-  color: #14243a;
-}
+.btn.b { background: var(--blu); color: #14243a; }
+.btn.y { background: var(--mus); color: #2b1a2e; }
 
-.btn.y {
-  background: var(--mus);
-  color: #2b1a2e;
+.btn-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+
+/* 칩 (games.html .chip) */
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line), 0 5px 0 0 var(--line);
+}
+.chip:hover { transform: translateY(-1px); }
+.chip[aria-pressed=true], .chip.active {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(3px);
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
 }
 
 /* ============================================
@@ -196,7 +319,7 @@ section {
 }
 
 /* ============================================
-   헤더 & 네비게이션
+   상단바 (games.html nav와 같은 마크업·모양)
    ============================================ */
 nav {
   position: sticky;
@@ -221,8 +344,9 @@ nav .wrap {
   font-family: "Do Hyeon", sans-serif;
   font-size: 22px;
   text-decoration: none;
-  color: #f5e9df;
 }
+
+.logo canvas { width: 28px; height: 30px; }
 
 nav .links {
   display: flex;
@@ -235,80 +359,51 @@ nav .links a {
   text-decoration: none;
   padding: 8px 12px;
   font-size: 15px;
-  color: #f5e9df;
-  border-radius: 4px;
-  transition: background .2s;
 }
 
-nav .links a:hover {
-  background: rgba(255, 255, 255, .1);
-}
-
-nav .links a.active {
-  background: rgba(255, 215, 0, .25);
-  color: #fff;
-}
+nav .links a:hover { background: rgba(255, 255, 255, .1); }
 
 /* ============================================
-   히스토리 카드 (픽셀 느낌)
+   히스토리 카드 (공모전·행사 목록)
    ============================================ */
 .history-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 28px;
-  margin-top: 32px;
+  gap: 36px 28px;
 }
 
 .history-card {
   background: var(--card);
-  padding: 28px;
-  transition: all 0.3s ease;
-  box-shadow: 
+  padding: 24px;
+  transition: transform .18s ease-out;
+  box-shadow:
     0 -4px 0 0 var(--line),
     0 4px 0 0 var(--line),
     -4px 0 0 0 var(--line),
     4px 0 0 0 var(--line),
-    0 8px 0 0 rgba(43, 26, 46, .15);
+    0 12px 0 0 rgba(43, 26, 46, .18);
 }
 
-.history-card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 
-    0 -4px 0 0 var(--line),
-    0 4px 0 0 var(--line),
-    -4px 0 0 0 var(--line),
-    4px 0 0 0 var(--line),
-    4px 4px 0 0 var(--line),
-    8px 8px 0 0 rgba(43, 26, 46, .2);
-}
+.history-card:hover { transform: translateY(-4px); }
 
-.history-card h3 {
-  font-size: 24px;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
+.history-card h3 { font-size: 26px; margin-bottom: 8px; }
 
 .history-card p {
   color: var(--mute);
   font-size: 15px;
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
 }
 
-.card-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+.card-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ============================================
-   푸터
+   푸터 (games.html footer.band)
    ============================================ */
 footer {
   background: var(--sky);
   color: #d9c3cf;
   font-size: 15px;
-  padding: 32px max(5vw, 16px);
 }
 
 footer .wrap {
@@ -316,8 +411,6 @@ footer .wrap {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  max-width: 1240px;
-  margin: 0 auto;
 }
 
 footer b {
@@ -327,238 +420,105 @@ footer b {
   color: #fff;
 }
 
-footer a {
-  color: var(--mus);
-  transition: color .2s;
-}
-
-footer a:hover {
-  color: #fff;
-}
+footer a { color: var(--mus); }
+footer a:hover { color: #fff; }
 
 /* ============================================
-   게임 카드 (픽셀 스타일)
+   게임 카드 (2024/2025 전시 게임)
    ============================================ */
 .game-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-top: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 36px 26px;
 }
 
 .game-card {
   background: var(--card);
-  padding: 20px;
-  text-align: center;
-  transition: all 0.2s ease;
-  box-shadow: 
-    0 -3px 0 0 var(--line),
-    0 3px 0 0 var(--line),
-    -3px 0 0 0 var(--line),
-    3px 0 0 0 var(--line),
-    0 6px 0 0 rgba(43, 26, 46, .15);
+  padding: 16px 16px 20px;
+  transition: transform .18s ease-out;
+  box-shadow:
+    0 -4px 0 0 var(--line),
+    0 4px 0 0 var(--line),
+    -4px 0 0 0 var(--line),
+    4px 0 0 0 var(--line),
+    0 12px 0 0 rgba(43, 26, 46, .18);
 }
 
-.game-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 
-    0 -3px 0 0 var(--line),
-    0 3px 0 0 var(--line),
-    -3px 0 0 0 var(--line),
-    3px 0 0 0 var(--line),
-    2px 2px 0 0 var(--line),
-    4px 4px 0 0 rgba(43, 26, 46, .2);
-}
+.game-card:hover { transform: translateY(-4px); }
 
-.game-card img {
+.game-card img, .game-card .wip-placeholder {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
   margin-bottom: 14px;
-  box-shadow: 
-    0 -2px 0 0 var(--line),
-    0 2px 0 0 var(--line),
-    -2px 0 0 0 var(--line),
-    2px 0 0 0 var(--line);
+  box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
 }
 
-.game-card h3 {
-  font-family: "Do Hyeon", sans-serif;
-  font-size: 20px;
-  color: var(--ink);
-  margin: 14px 0 10px;
-}
+.game-card h3 { font-size: 22px; margin: 6px 0 8px; }
 
 .game-card p {
   font-size: 14px;
   color: var(--mute);
-  margin: 6px 0;
+  margin: 2px 0;
   line-height: 1.5;
 }
 
 .game-card .steam-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  margin-top: 14px;
   background: var(--tom);
   color: #fff;
-  padding: 10px 16px;
-  margin-top: 12px;
   text-decoration: none;
   font-family: "Do Hyeon", sans-serif;
-  font-size: 15px;
-  transition: all 0.1s;
-  box-shadow: 
-    0 -2px 0 0 #2b1a2e,
-    0 2px 0 0 #2b1a2e,
-    -2px 0 0 0 #2b1a2e,
-    2px 0 0 0 #2b1a2e,
-    inset 0 -4px 0 0 rgba(0, 0, 0, .2);
-  transform: translateY(0);
+  font-size: 16px;
+  transition: transform .08s;
+  box-shadow:
+    0 -3px 0 0 #2b1a2e,
+    0 3px 0 0 #2b1a2e,
+    -3px 0 0 0 #2b1a2e,
+    3px 0 0 0 #2b1a2e,
+    inset 0 -5px 0 0 rgba(0, 0, 0, .25);
 }
 
-.game-card .steam-button:hover {
-  transform: translateY(-2px);
-  background: var(--blu);
-  color: #14243a;
-}
-
-.game-card .steam-button:active {
-  transform: translateY(2px);
-  box-shadow: 
-    0 -2px 0 0 #2b1a2e,
-    0 2px 0 0 #2b1a2e,
-    -2px 0 0 0 #2b1a2e,
-    2px 0 0 0 #2b1a2e,
-    inset 0 -1px 0 0 rgba(0, 0, 0, .2);
-}
+.game-card .steam-button:hover { transform: translateY(-2px); }
+.game-card .steam-button:active { transform: translateY(3px); }
 
 /* 공사중 카드 */
-.game-card.wip {
-  opacity: 0.75;
-}
+.game-card.wip { opacity: .8; }
 
 .game-card.wip .wip-placeholder {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: 
-    repeating-linear-gradient(
-      45deg,
-      var(--mus),
-      var(--mus) 20px,
-      #2b1a2e 20px,
-      #2b1a2e 40px
-    );
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  margin-bottom: 14px;
-  box-shadow: 
-    0 -2px 0 0 var(--line),
-    0 2px 0 0 var(--line),
-    -2px 0 0 0 var(--line),
-    2px 0 0 0 var(--line);
+  background: repeating-linear-gradient(45deg, var(--mus) 0 20px, #2b1a2e 20px 40px);
 }
 
-.game-card.wip .wip-placeholder::after {
-  content: '🚧';
-  font-size: 48px;
-  position: absolute;
-}
+.game-card.wip .wip-placeholder::after { content: '🚧'; font-size: 48px; }
 
-.game-card.wip h3 {
-  color: var(--mute);
-  font-style: italic;
-}
-
-.game-card.wip p {
-  color: var(--mute);
-  font-size: 14px;
-}
+.game-card.wip h3 { color: var(--mute); }
 
 /* ============================================
    모바일 반응형
    ============================================ */
-@media (max-width: 900px) {
-  .history-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  nav .wrap {
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  nav .links {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
 @media (max-width: 600px) {
-  nav .links {
-    gap: 2px;
-  }
-  
-  nav .links a {
-    padding: 6px 10px;
-    font-size: 13px;
-  }
-  
-  .history-grid {
-    gap: 20px;
-  }
-  
-  .history-card {
-    padding: 20px;
-  }
-  
-  .game-gallery {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  
-  .game-card {
-    padding: 16px;
-  }
-  
-  section {
-    padding: 40px 16px;
-  }
+  /* 상단바: 로고 아래 한 줄로 메뉴 4개 */
+  nav .wrap { flex-wrap: wrap; gap: 6px 20px; }
+  nav .links { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  nav .links a { padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+
+  .history-grid { grid-template-columns: minmax(0, 1fr); }
+  .game-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+  .game-card { padding: 10px 10px 16px; }
+  .game-card h3 { font-size: 19px; }
+  .game-card .steam-button { font-size: 14px; padding: 0 10px; }
 }
 
 @media (max-width: 390px) {
-  .logo {
-    font-size: 18px;
-  }
-  
-  nav .links a {
-    padding: 5px 8px;
-    font-size: 12px;
-  }
-  
-  .btn {
-    min-height: 44px;
-    padding: 0 16px;
-    font-size: 17px;
-  }
-  
-  .game-gallery {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  
-  .game-card {
-    padding: 16px;
-  }
-  
-  .game-card h3 {
-    font-size: 18px;
-  }
-  
-  .game-card .steam-button {
-    padding: 8px 14px;
-    font-size: 14px;
-  }
+  .btn { min-height: 44px; padding: 0 16px; font-size: 17px; }
 }

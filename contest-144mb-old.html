@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b1a36">
+  <title>1.44MB GAME_DEV CONTEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=Pixelify+Sans:wght@500;700&family=Gowun+Dodum&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pixel.css">
+  <style>
+
+    :root { --ink:#11110e; --paper:#ece5d5; --paper-deep:#d8cdb8; --orange:#f06b32; --amber:#eba638; --green:#82ca45; --cyan:#54c9ce; --muted:#79705f; --line:rgba(17,17,14,.22); --pixel:'Press Start 2P', monospace; --body:'Gowun Dodum', sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; background:var(--ink); }
+    body { margin:0; overflow-x:hidden; background:var(--paper); color:var(--ink); font-family:var(--body); word-break:keep-all; }
+    a { color:inherit; }
+    button, input { font:inherit; }
+    .pixel { font-family:var(--pixel); }
+    .grain, .scanlines { position:fixed; inset:0; pointer-events:none; z-index:20; }
+    .grain { opacity:.12; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E"); }
+    .scanlines { opacity:.06; background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 4px); }
+    .cursor-pixel { position:fixed; width:7px; height:7px; z-index:30; pointer-events:none; background:var(--orange); transform:translate(-50%,-50%); animation:fade .55s steps(4) forwards; }
+    @keyframes fade { to { opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(45deg); } }
+
+    /* 헤더는 pixel.css에서 처리 */
+
+    .hero { min-height:calc(100vh - 51px); position:relative; display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:center; padding:clamp(60px,8vw,120px) clamp(20px,7vw,120px); overflow:hidden; background:var(--ink); color:var(--paper); }
+    .hero:before { content:''; position:absolute; inset:0; opacity:.18; background:linear-gradient(90deg,transparent 49.5%,rgba(84,201,206,.28) 50%,transparent 50.5%),linear-gradient(transparent 49.5%,rgba(84,201,206,.18) 50%,transparent 50.5%); background-size:42px 42px; }
+    .hero-copy, .floppy-wrap { position:relative; z-index:1; }
+    .kicker, .eyebrow { color:var(--orange); font:32px/1.8 var(--pixel); letter-spacing:1px; }
+    h1 { margin:22px 0 14px; font:clamp(68px,14vw,180px)/.82 var(--pixel); letter-spacing:-9px; color:var(--paper); text-shadow:8px 8px 0 #34312a; }
+    h1 span { display:block; color:var(--orange); font-size:.36em; letter-spacing:0; text-shadow:none; }
+    .byte-tag { margin-top:28px; color:var(--cyan); font:clamp(9px,1.2vw,13px)/1.7 var(--pixel); }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .hero-meta b { padding:10px 11px 8px; color:var(--paper); border:1px solid #605b50; font:20px/1.4 var(--pixel); }
+    .hero-meta b:first-child { border-color:var(--orange); color:var(--amber); }
+    .scroll { position:absolute; bottom:26px; left:clamp(20px,7vw,120px); color:#8c8579; font:7px var(--pixel); animation:blink 1.1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity:.25; } }
+
+    .floppy-wrap { display:flex; justify-content:center; perspective:900px; }
+    .floppy { position:relative; width:min(82vw,390px); aspect-ratio:1/.96; padding:28px; cursor:pointer; background:#292b28; border:8px solid #3b3e39; border-radius:8px; box-shadow:14px 18px 0 #080806, inset 0 0 0 3px #161714; transform:rotate(3deg); transition:transform .45s cubic-bezier(.2,.8,.2,1), filter .25s; }
+    .floppy:hover { transform:rotate(-2deg) translateY(-8px); filter:brightness(1.13); }
+    .floppy.ejected { transform:translateY(-45px) rotate(-7deg); filter:brightness(.72); }
+    .floppy-label { height:48%; padding:20px 18px; color:#252018; background:var(--paper); border-top:14px solid var(--orange); box-shadow:inset 0 -5px 0 var(--paper-deep); }
+    .floppy-label strong { display:block; font:clamp(12px,2vw,18px)/1.4 var(--pixel); }
+    .floppy-label small { display:block; margin-top:18px; color:#655e51; font:7px/1.7 var(--pixel); }
+    .floppy-shutter { position:absolute; right:34px; bottom:28px; width:42%; height:29%; background:#b8b5a9; border-left:8px solid #77776f; box-shadow:inset -11px 0 #99988e; }
+    .floppy-shutter:after { content:''; position:absolute; top:16px; right:17px; width:30%; height:calc(100% - 32px); background:#171814; }
+    .floppy-hole { position:absolute; left:38px; bottom:36px; width:42px; height:42px; background:#151613; box-shadow:inset 6px 6px #080806; }
+    .eject-note { position:absolute; right:10px; bottom:-45px; color:var(--green); font:7px/1.7 var(--pixel); text-align:right; }
+
+    section { padding:clamp(72px,10vw,130px) clamp(20px,7vw,120px); }
+    .section-head { display:flex; gap:20px; align-items:end; justify-content:space-between; margin-bottom:38px; padding-bottom:16px; border-bottom:2px solid var(--ink); }
+    h2 { margin:8px 0 0; font:clamp(54px,8vw,108px)/1.18 var(--pixel); letter-spacing:-3px; }
+    .section-code { color:var(--muted); font:14px/1.7 var(--pixel); text-align:right; }
+    .intro { background:#ded4c1; }
+    .intro-content { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(25px,7vw,100px); }
+    .intro-mark { color:var(--orange); font:clamp(68px,10vw,128px)/.8 var(--pixel); letter-spacing:-10px; }
+    .intro p { margin:0 0 32px; max-width:900px; font-size:clamp(36px,4vw,50px); line-height:1.6; }
+    .intro .tiny { color:var(--muted); font:16px/1.9 var(--pixel); }
+
+    .lab { position:relative; overflow:hidden; color:var(--paper); background:#171814; }
+    .lab .section-head { border-color:#5e5d56; }
+    .lab h2 { color:var(--amber); }
+    .lab-grid { display:grid; grid-template-columns:1fr .95fr; gap:30px; }
+    .meter-box, .terminal { padding:clamp(20px,4vw,38px); border:2px solid #5b5c55; background:#22231f; box-shadow:7px 7px 0 #080806; }
+    .box-label { color:var(--cyan); font:16px/1.8 var(--pixel); }
+    .meter-readout { margin:22px 0 8px; color:var(--paper); font:clamp(40px,5vw,68px)/1.3 var(--pixel); }
+    .meter-readout small { display:block; margin-top:10px; color:var(--muted); font:14px/1.5 var(--pixel); }
+    .bar { height:28px; margin:20px 0; padding:4px; border:2px solid var(--paper); }
+    .bar-fill { height:100%; width:42%; background:var(--green); transition:width .25s, background .25s; }
+    input[type=range] { width:100%; cursor:ew-resize; accent-color:var(--orange); }
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .preset, .term-btn { padding:13px 14px 11px; cursor:pointer; color:var(--amber); border:1px solid #68675f; background:#30312d; font:14px var(--pixel); transition:.18s; }
+    .preset:hover, .term-btn:hover { color:var(--ink); background:var(--amber); transform:translate(-2px,-2px); box-shadow:3px 3px 0 #080806; }
+    .terminal { position:relative; min-height:270px; }
+    .terminal-dots { display:flex; gap:7px; margin-bottom:24px; }
+    .terminal-dots i { width:10px; height:10px; background:var(--orange); }
+    .terminal-dots i:nth-child(2) { background:var(--amber); } .terminal-dots i:nth-child(3) { background:var(--green); }
+    #terminal-output { min-height:260px; margin:0; overflow:auto; white-space:pre-wrap; color:var(--green); font:16px/2 var(--pixel); }
+    .term-btn { color:var(--cyan); }
+
+    .rules { color:var(--paper); background:#20211d; }
+    .rules .section-head { border-color:#5e5d56; }
+    .rules-grid { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid #5f5e57; border-left:1px solid #5f5e57; }
+    .rule { min-height:320px; padding:30px; border-right:1px solid #5f5e57; border-bottom:1px solid #5f5e57; transition:.2s; }
+    .rule:hover { z-index:1; color:var(--ink); background:var(--amber); transform:translate(-5px,-5px); box-shadow:7px 7px 0 var(--orange); }
+    .rule-num { color:var(--orange); font:20px var(--pixel); }
+    .rule h3 { margin:48px 0 18px; font:22px/1.5 var(--pixel); }
+    .rule p { margin:0; color:#b9b2a5; font-size:30px; line-height:1.65; }
+    .rule:hover p, .rule:hover .rule-num { color:var(--ink); }
+
+    .timeline { background:#ded4c1; }
+    .timeline-row { display:grid; grid-template-columns:220px 1fr; gap:32px; padding:38px 0; border-bottom:1px solid var(--line); }
+    .timeline-date { color:var(--orange); font:20px/1.6 var(--pixel); }
+    .timeline-row h3 { margin:0 0 12px; font:26px/1.5 var(--pixel); }
+    .timeline-row p { margin:0; color:#655e51; font-size:34px; line-height:1.55; }
+
+    .winners { color:var(--paper); background:#22231f; }
+    .winners .section-head { border-color:#5e5d56; }
+    .winners h2 { color:var(--amber); }
+    .winner-group-title { margin:38px 0 18px; color:var(--cyan); font-size:24px; }
+    .winner-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; }
+    .winner-card { padding:22px; border:1px solid #5f5e57; border-top:4px solid var(--orange); background:#171814; overflow-wrap:anywhere; }
+    .winner-award { display:block; color:var(--amber); font-size:16px; font-weight:bold; }
+    .winner-title { display:block; margin-top:14px; font-size:23px; line-height:1.4; }
+    .winner-country { display:block; margin-top:7px; color:#b9b2a5; font-size:16px; }
+    .winner-prize { display:block; margin-top:16px; color:var(--green); font:16px/1.5 var(--pixel); }
+
+    .passed { color:var(--paper); background:#171814; }
+    .passed .section-head { border-color:#5e5d56; }
+    .passed h2 { color:var(--amber); }
+    .passed-badge { width:min(100%,720px); margin:0 auto 48px; }
+    .passed-badge img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+    .passed-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); list-style:none; margin:0; padding:0; border-top:1px solid #5f5e57; border-left:1px solid #5f5e57; }
+    .passed-list li { min-height:58px; display:flex; align-items:center; padding:14px 16px; color:var(--paper); background:#20211d; border-right:1px solid #5f5e57; border-bottom:1px solid #5f5e57; font-size:20px; line-height:1.45; overflow-wrap:anywhere; word-break:normal; transition:.18s; }
+    .passed-list li:hover { color:var(--ink); background:var(--amber); }
+
+    .collapsible-section { padding-block:clamp(28px,4vw,48px); }
+    .section-disclosure > summary { list-style:none; }
+    .section-disclosure > summary::-webkit-details-marker { display:none; }
+    .section-disclosure > .disclosure-summary { position:relative; margin-bottom:0; padding-right:72px; cursor:pointer; user-select:none; transition:color .2s,border-color .2s; }
+    .section-disclosure[open] > .disclosure-summary { margin-bottom:38px; }
+    .disclosure-summary h2 { font-size:clamp(34px,5vw,64px); letter-spacing:0; }
+    .disclosure-summary::after { content:'+'; position:absolute; right:0; bottom:16px; width:44px; height:44px; display:grid; place-items:center; border:2px solid currentColor; font:24px/1 var(--pixel); }
+    .section-disclosure[open] > .disclosure-summary::after { content:'-'; }
+    .disclosure-summary:hover, .disclosure-summary:focus-visible { color:var(--amber); }
+    .disclosure-summary:focus-visible { outline:3px solid var(--cyan); outline-offset:8px; }
+
+    .prizes { color:var(--paper); background:var(--ink); }
+    .prizes .section-head { border-color:#5e5d56; }
+    .prize-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .prize { padding:30px; border:1px solid #53534c; background:#20211d; transition:.25s; }
+    .prize:hover { border-color:var(--orange); transform:translateY(-10px); }
+    .prize:nth-child(1) { border-top:7px solid var(--orange); } .prize:nth-child(2) { border-top:7px solid var(--amber); } .prize:nth-child(3) { border-top:7px solid var(--cyan); }
+    .prize b { display:block; color:var(--orange); font:24px/1.6 var(--pixel); }
+    .prize strong { display:block; margin:38px 0 16px; color:var(--paper); font:clamp(40px,5vw,66px)/1.3 var(--pixel); }
+    .prize span { color:#9d978c; font-size:32px; line-height:1.55; }
+
+    .faq { background:#ded4c1; }
+    .faq-item { border-bottom:2px solid var(--ink); }
+    .faq-q { width:100%; display:flex; justify-content:space-between; gap:22px; padding:32px 0; cursor:pointer; border:0; background:transparent; color:var(--ink); text-align:left; font:24px/1.7 var(--pixel); }
+    .faq-q span { color:var(--orange); font-size:40px; transition:transform .2s; }
+    .faq-a { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+    .faq-a p { min-height:0; overflow:hidden; margin:0; color:#5d574d; font-size:36px; line-height:1.7; }
+    .faq-item.open .faq-a { grid-template-rows:1fr; } .faq-item.open .faq-a p { padding-bottom:24px; } .faq-item.open .faq-q span { transform:rotate(45deg); }
+
+    .cta { padding-block:clamp(100px,16vw,190px); color:var(--paper); background:var(--orange); text-align:center; }
+    .cta h2 { max-width:1100px; margin:0 auto 24px; color:var(--ink); font-size:clamp(68px,10vw,140px); }
+    .cta p { margin:0 0 38px; color:#502310; font-size:40px; line-height:1.55; }
+    .submit { display:inline-block; padding:24px 30px 21px; color:var(--paper); background:var(--ink); border:3px solid var(--ink); font:20px var(--pixel); text-decoration:none; transition:.2s; }
+    .submit:hover { color:var(--ink); background:var(--paper); transform:translate(-6px,-6px); box-shadow:7px 7px 0 #863b1c; }
+    footer { display:flex; justify-content:space-between; gap:20px; padding:24px clamp(20px,7vw,120px); color:#888278; background:var(--ink); font:7px/1.8 var(--pixel); }
+    footer a { color:var(--amber); }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .65s,transform .65s; } .reveal.visible { opacity:1; transform:none; }
+
+    .disk-window { position:fixed; right:22px; bottom:22px; z-index:12; width:min(360px,calc(100vw - 30px)); display:none; color:var(--green); background:#191a17; border:2px solid #73736b; box-shadow:9px 9px 0 rgba(0,0,0,.48); font:7px/1.8 var(--pixel); }
+    .disk-window.show { display:block; animation:pop .25s steps(3); } @keyframes pop { from { transform:scale(.8); opacity:0; } }
+    .window-bar { display:flex; justify-content:space-between; padding:8px 9px; cursor:move; color:var(--ink); background:var(--cyan); }
+    .window-close { cursor:pointer; border:0; background:transparent; font:10px var(--pixel); }
+    .window-body { padding:16px; white-space:pre-line; }
+
+    @media (max-width:850px) { .hero,.intro-content,.lab-grid { grid-template-columns:1fr; } .floppy-wrap { margin:25px 0 35px; } .rules-grid { grid-template-columns:repeat(2,1fr); } .hero { padding-bottom:75px; } }
+    @media (max-width:720px) { nav { flex-wrap:wrap; gap:12px 18px; } .brand { flex:1 0 100%; } .nav-links { width:100%; justify-content:space-between; gap:8px 12px; } .nav-links a { font-size:6px; } }
+    @media (max-width:540px) { h1 { font-size:86px; letter-spacing:-7px; } .section-head { align-items:start; flex-direction:column; } .section-code { text-align:left; } .rules-grid,.prize-grid,.passed-list { grid-template-columns:1fr; } .rule { min-height:175px; } .rule h3 { margin-top:32px; } .timeline-row { grid-template-columns:1fr; gap:8px; } footer { flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } .cursor-pixel { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div><div class="scanlines"></div>
+  <nav>
+    <div class="wrap">
+      <a href="index.html" class="logo">2P 게임 아케이드</a>
+      <div class="links">
+        <a href="contests.html" class="active">공모전</a>
+        <a href="events.html">행사</a>
+        <a href="games.html">게임 아카이브</a>
+        <a href="about.html">ABOUT</a>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <header class="hero" id="top">
+      <div class="hero-copy"><div class="kicker">// GAME_DEV CONTEST_2026</div><h1>1.44<span>MEGABYTES MAX</span></h1><div class="byte-tag">1,474,560 BYTES<br>FIT IT ON A FLOPPY_</div><div class="hero-meta"><b>~ 26. 09. 04</b><b>누구나 참가</b><b>엔진 자유</b></div></div>
+      <div class="floppy-wrap"><div class="floppy" id="floppy" role="button" tabindex="0" aria-label="플로피 디스크 검사 창 열기"><div class="floppy-label"><strong>1.44MB<br>GAME JAM</strong><small>INSERT DISK<br>CLICK TO INSPECT_</small></div><div class="floppy-hole"></div><div class="floppy-shutter"></div><div class="eject-note">[ CLICK DISK ]<br>TO RUN SCANDISK</div></div></div>
+      <div class="scroll">↓ SCROLL TO BOOT</div>
+    </header>
+
+    <section class="intro collapsible-section" id="intro"><details class="section-disclosure"><summary class="section-head disclosure-summary"><div><div class="eyebrow">공모전 소개</div><h2>왜 1.44MB인가?</h2></div><div class="section-code">ABOUT THE CONTEST<br>READ MORE</div></summary><div class="intro-content"><div class="intro-mark reveal">1.44</div><div class="reveal"><p>1997년, 하이텔 게임제작 동호회의 <b>100Kbyte 게임 공모전</b>을 모티브로 재미있는 시도를 시작합니다.</p><p>1.44MB 이하 게임 개발 공모전. 얼마나 큰 용량인지만 잊지 마세요.</p><div class="tiny">1.44MB JAM / FIT IT ON A FLOPPY / NO BYTE WASTED</div></div></div></details></section>
+
+    <section class="lab collapsible-section" id="lab"><details class="section-disclosure"><summary class="section-head disclosure-summary"><div><div class="eyebrow">DISK LAB_</div><h2>바이트를 배분해보세요</h2></div><div class="section-code">TRACK 00 / SECTOR 01<br>CALCULATOR READY</div></summary><div class="lab-grid">
+      <div class="meter-box reveal"><div class="box-label">DISK_USAGE_SIMULATOR.EXE</div><div class="meter-readout"><span id="byte-count">619,315</span> BYTES<small id="byte-percent">42.00% OF DISK CAPACITY</small></div><div class="bar"><div class="bar-fill" id="bar-fill"></div></div><input id="byte-slider" type="range" min="0" max="1769472" value="619315" aria-label="예상 게임 용량"><div class="preset-row"><button class="preset" data-size="102400">100KB</button><button class="preset" data-size="619315">TINY GAME</button><button class="preset" data-size="1474560">EXACT FIT</button><button class="preset" data-size="1600000">TOO BIG</button></div></div>
+      <div class="terminal reveal"><div class="terminal-dots"><i></i><i></i><i></i></div><pre id="terminal-output">A:\&gt; CHKDSK GAME.EXE
+SCANNING CLUSTERS...
+619,315 BYTES USED
+855,245 BYTES FREE
+
+STATUS: ROOM TO EXPERIMENT_</pre><button class="term-btn" id="rerun">[ RUN RANDOM BUILD ]</button></div>
+    </div></details></section>
+
+    <section class="rules collapsible-section" id="rules"><details class="section-disclosure"><summary class="section-head disclosure-summary"><div><div class="eyebrow">공모전 규칙</div><h2>디스크의 법칙</h2></div><div class="section-code">8 RULES<br>READ CAREFULLY_</div></summary><div class="rules-grid reveal">
+      <article class="rule"><div class="rule-num">01</div><h3>용량 제한</h3><p>압축 해제 후 전체 용량이 1,474,560 바이트 이하여야 합니다.</p></article><article class="rule"><div class="rule-num">02</div><h3>오리지널 작품</h3><p>공모전 공개 후 제작되어야 하며 제출 마감일 밤 11:59까지 접수해야 합니다.</p></article><article class="rule"><div class="rule-num">03</div><h3>엔진 자유</h3><p>엔진 제한 없음. 단 실행 파일·런타임 포함 용량을 초과하면 안됩니다.</p></article><article class="rule"><div class="rule-num">04</div><h3>실행파일</h3><p>독립 실행파일로 플레이 가능한 게임이어야 합니다. 웹브라우저 게임은 금지됩니다.</p></article><article class="rule"><div class="rule-num">05</div><h3>솔로 또는 팀</h3><p>개인 또는 팀 제출 모두 가능합니다.</p></article><article class="rule"><div class="rule-num">06</div><h3>콘텐츠</h3><p>상식선에서의 제작 가이드라인을 준수해야 합니다.</p></article><article class="rule"><div class="rule-num">07</div><h3>개발 시작시기</h3><p>공모전 공식 발표일로부터 새로 제작된 게임이어야 합니다.</p></article><article class="rule"><div class="rule-num">08</div><h3>심사기준</h3><p>1.게임을 완성했는지. 2.용량을 초과했는지. 3.게임이 재미있는지.</p></article>
+    </div></details></section>
+
+    <section class="timeline collapsible-section"><details class="section-disclosure"><summary class="section-head disclosure-summary"><div><div class="eyebrow">진행 일정</div><h2>날짜를 기억하세요</h2></div><div class="section-code">DON'T MISS<br>THE DEADLINE</div></summary><div class="timeline-row reveal"><div class="timeline-date">DAY 0 / 26.5.23 ~ </div><div><h3>공모전 공개</h3><p>개발 시작. 제출처 오픈.</p></div></div><div class="timeline-row reveal"><div class="timeline-date">2026. 09. 04</div><div><h3>제출 마감</h3><p>23:39까지 제출. 한 바이트도 낭비 없이.</p></div></div></details></section>
+
+    <section class="winners" id="winners" aria-labelledby="winners-title"><div class="section-head"><div><div class="eyebrow">1.44MB 게임 개발 공모전</div><h2 id="winners-title">수상작</h2></div><div class="section-code">WINNER LIST<br>2026</div></div>
+      <h3 class="winner-group-title">정규상</h3><div class="winner-grid">
+        <article class="winner-card"><span class="winner-award">대상</span><strong class="winner-title">goodbye lumi</strong><span class="winner-country">(대한민국)</span><span class="winner-prize">상금 72만원</span></article>
+        <article class="winner-card"><span class="winner-award">금상</span><strong class="winner-title">BackroomRun.exe</strong><span class="winner-country">(대한민국)</span><span class="winner-prize">상금 28만원</span></article>
+        <article class="winner-card"><span class="winner-award">은상</span><strong class="winner-title">Propeller-chan</strong><span class="winner-country">(일본)</span><span class="winner-prize">상금 14.4만원</span></article>
+      </div>
+      <h3 class="winner-group-title">특별상</h3><div class="winner-grid">
+        <article class="winner-card"><span class="winner-award">미니맵</span><strong class="winner-title">안녕히, 바이러스</strong><span class="winner-country">(대한민국)</span></article>
+        <article class="winner-card"><span class="winner-award">넥스트스테이지</span><strong class="winner-title">FloppyDungeon</strong><span class="winner-country">(포르투갈)</span></article>
+        <article class="winner-card"><span class="winner-award">싱글코어게임즈</span><strong class="winner-title">TRENCHFOOT</strong><span class="winner-country">(뉴질랜드)</span></article>
+        <article class="winner-card"><span class="winner-award">싱글코어게임즈</span><strong class="winner-title">goodbye lumi</strong><span class="winner-country">(대한민국)</span></article>
+        <article class="winner-card"><span class="winner-award">바다게임즈</span><strong class="winner-title">BackroomRun.exe</strong><span class="winner-country">(대한민국)</span></article>
+        <article class="winner-card"><span class="winner-award">인디게임닷컴</span><strong class="winner-title">나혼자학교에잠들었다</strong><span class="winner-country">(대한민국)</span></article>
+        <article class="winner-card"><span class="winner-award">명지전문대학</span><strong class="winner-title">Last Write(Last Light)</strong><span class="winner-country">(대한민국)</span></article>
+        <article class="winner-card"><span class="winner-award">청강문화산업대학</span><strong class="winner-title">AFTER CLEAR — 던전 사후처리반</strong><span class="winner-country">(대한민국)</span></article>
+        <article class="winner-card"><span class="winner-award">게임문화재단 게임문화교육원</span><strong class="winner-title">Esc ape, You died?</strong><span class="winner-country">(대한민국)</span></article>
+      </div>
+    </section>
+
+    <section class="prizes" id="prizes" aria-labelledby="prizes-title"><div class="section-head"><div><div class="eyebrow">시상 및 상품</div><h2 id="prizes-title">상금 안내</h2></div><div class="section-code">PRIZE POOL<br>2026</div></div><div class="prize-grid"><article class="prize"><b>01 / 대상</b><strong>72만원</strong><span>게임이 담긴 디스켓</span></article><article class="prize"><b>02 / 금상</b><strong>28만원</strong><span>게임이 담긴 디스켓</span></article><article class="prize"><b>03 / 은상</b><strong>14.4만원</strong><span>게임이 담긴 디스켓</span></article></div></section>
+
+    <section class="passed" id="passed"><div class="section-head"><div><div class="eyebrow">1차 심사 통과작</div><h2>PASS LIST</h2></div><div class="section-code">ROUND 01<br>GAME TITLES ONLY</div></div><figure class="passed-badge"><img src="assets/1st-round-nominated.png" alt="1.44MB 게임 개발 공모전 1차 노미네이트" width="1254" height="1254" loading="lazy" decoding="async"></figure><ul class="passed-list">
+      <li>DEFRAG[ThunderRabbitStudio]</li>
+      <li>Mirco Park</li>
+      <li>Trillium</li>
+      <li>비천</li>
+      <li>PARITY PANIC</li>
+      <li>CircuitLink</li>
+      <li>tankgame</li>
+      <li>Little Garden Things</li>
+      <li>Marble Rush</li>
+      <li>floppy-deduction ep1</li>
+      <li>WindowBall</li>
+      <li>BYTEBOUND</li>
+      <li>Batacha Space Soldier</li>
+      <li>Last Write(Last Light)</li>
+      <li>FIREWALL.EXE</li>
+      <li>BYTE SHIFT</li>
+      <li>Ember Scar</li>
+      <li>제1면</li>
+      <li>팔라니아</li>
+      <li>Araxia_ Shadow of Etheros</li>
+      <li>Scandist - Floppy Leviathan</li>
+      <li>고스톱2.0</li>
+      <li>Slime Hunter</li>
+      <li>BackroomRun.exe</li>
+      <li>BONEBOUND_ Little Necromancer</li>
+      <li>RESOLUTION FIGHTER</li>
+      <li>DEEPSAND</li>
+      <li>Esc ape, You died_</li>
+      <li>Haneul_ The Unwritten Ward</li>
+      <li>floppy</li>
+      <li>AFTER CLEAR — 던전 사후처리반</li>
+      <li>DEFRAG[CPU HARD]</li>
+      <li>Zeal</li>
+      <li>블랙아웃</li>
+      <li>NullByte</li>
+      <li>Propeller-chan</li>
+      <li>Storm</li>
+      <li>지극히 평범한 모험가</li>
+      <li>The Stolen Scent_빼앗긴 냄새</li>
+      <li>UNDELETE</li>
+      <li>Solar Curse</li>
+      <li>Maid&amp;Bunny in 90&#x27;s</li>
+      <li>The 1.44MB Game</li>
+      <li>이상한 아파트</li>
+      <li>goodbye lumi</li>
+      <li>AFTERLINE_ SECTOR 1.44</li>
+      <li>TRENCHFOOT</li>
+      <li>Film Puzzle</li>
+      <li>얀데레 여친이 좋아요</li>
+      <li>Emergence</li>
+      <li>Last Signal</li>
+      <li>DEEKSIX_격침</li>
+      <li>AI-BYPASS</li>
+      <li>우물(well)</li>
+      <li>castaway-cove</li>
+      <li>나혼자학교에잠들었다</li>
+      <li>Colo Colony</li>
+      <li>Tentaclimb</li>
+      <li>FloppyDungeon</li>
+  </ul></section>
+
+    <section class="faq collapsible-section" id="faq"><details class="section-disclosure"><summary class="section-head disclosure-summary"><div><div class="eyebrow">자주 묻는 질문</div><h2>궁금한 게 있나요?</h2></div><div class="section-code">HELP.COM<br>2 ENTRIES</div></summary><div class="reveal"><article class="faq-item"><button class="faq-q">1.44MB는 정확히 어떻게 측정하나요?<span>+</span></button><div class="faq-a"><p>3.5인치 HD 플로피의 실제 물리적 용량인 1,474,560 바이트를 기준으로 합니다. 압축 해제 후 기준입니다.</p></div></article><article class="faq-item"><button class="faq-q">게임 내부 압축 사용이 가능한가요?<span>+</span></button><div class="faq-a"><p>네. 단 최종 실행 가능한 전체 크기가 1,474,560 바이트 이하여야 합니다.</p></div></article></div></details></section>
+
+    <section class="cta" id="submit"><h2 class="reveal">READY?<br>담아보세요<span class="pixel">_</span></h2><p class="reveal">1,474,560 바이트. 한 바이트도 낭비하지 마세요.</p><a class="submit reveal" href="https://forms.gle/BLaabf5hqMDibkcw9" target="_blank" rel="noopener noreferrer">게임 제출하기 →</a></section>
+  </main>
+  <footer><span>1.44MB GAME CONTEST © 2P_GAME_ARCADE</span><span>HOSTED ON <a href="https://forms.gle/BLaabf5hqMDibkcw9">GOOGLE FORM</a> · <a href="/">2P 게임 아케이드</a></span></footer>
+
+  <aside class="disk-window" id="disk-window" aria-live="polite"><div class="window-bar" id="window-bar"><span>SCANDISK.EXE</span><button class="window-close" id="window-close" aria-label="창 닫기">×</button></div><div class="window-body">A:\&gt; INSERT DISK
+[████████████████] 100%
+
+VOLUME: 1.44MB_JAM
+FILESYSTEM: PURE IMAGINATION
+BAD SECTORS: 0
+STATUS: READY TO BUILD_</div></aside>
+
+  <script>
+    const limit = 1474560;
+    const slider = document.querySelector('#byte-slider');
+    const count = document.querySelector('#byte-count');
+    const percent = document.querySelector('#byte-percent');
+    const fill = document.querySelector('#bar-fill');
+    const terminal = document.querySelector('#terminal-output');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateMeter(value) {
+      const bytes = Number(value); const ratio = bytes / limit; const free = Math.max(0, limit - bytes); const fits = ratio <= 1;
+      slider.value = bytes; count.textContent = bytes.toLocaleString(); percent.textContent = `${(ratio * 100).toFixed(2)}% OF DISK CAPACITY`;
+      fill.style.width = `${Math.min(ratio * 100, 100)}%`; fill.style.background = fits ? (ratio > .85 ? 'var(--amber)' : 'var(--green)') : 'var(--orange)';
+      terminal.textContent = `A:\\> CHKDSK GAME.EXE\nSCANNING CLUSTERS...\n${bytes.toLocaleString()} BYTES USED\n${free.toLocaleString()} BYTES FREE\n\nSTATUS: ${fits ? (ratio > .95 ? 'PERFECTLY PACKED_' : 'ROOM TO EXPERIMENT_') : 'DISK FULL! OPTIMIZE IT_'}`;
+    }
+    slider.addEventListener('input', event => updateMeter(event.target.value));
+    document.querySelectorAll('.preset').forEach(button => button.addEventListener('click', () => updateMeter(button.dataset.size)));
+    document.querySelector('#rerun').addEventListener('click', () => updateMeter(Math.round(60000 + Math.random() * 1680000)));
+
+    document.querySelectorAll('.faq-q').forEach(button => button.addEventListener('click', () => button.closest('.faq-item').classList.toggle('open')));
+    function openLinkedSection() {
+      const target = document.querySelector(location.hash);
+      const disclosure = target?.querySelector(':scope > .section-disclosure');
+      if (disclosure) disclosure.open = true;
+    }
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+      const target = document.querySelector(link.getAttribute('href'));
+      const disclosure = target?.querySelector(':scope > .section-disclosure');
+      if (disclosure) disclosure.open = true;
+    }));
+    window.addEventListener('hashchange', openLinkedSection);
+    openLinkedSection();
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('visible', entry.isIntersecting)), { threshold:.12 });
+    document.querySelectorAll('.reveal').forEach(element => reveal.observe(element));
+
+    const disk = document.querySelector('#floppy'); const win = document.querySelector('#disk-window');
+    function inspectDisk() { disk.classList.toggle('ejected'); win.classList.toggle('show'); }
+    disk.addEventListener('click', inspectDisk); disk.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); inspectDisk(); } });
+    document.querySelector('#window-close').addEventListener('click', () => { win.classList.remove('show'); disk.classList.remove('ejected'); });
+
+    let drag = false, offsetX = 0, offsetY = 0; const bar = document.querySelector('#window-bar');
+    bar.addEventListener('pointerdown', event => { if (event.target.tagName === 'BUTTON') return; drag = true; offsetX = event.clientX - win.offsetLeft; offsetY = event.clientY - win.offsetTop; bar.setPointerCapture(event.pointerId); });
+    bar.addEventListener('pointermove', event => { if (!drag) return; win.style.left = `${Math.max(0, event.clientX - offsetX)}px`; win.style.top = `${Math.max(0, event.clientY - offsetY)}px`; win.style.right = 'auto'; win.style.bottom = 'auto'; });
+    bar.addEventListener('pointerup', () => { drag = false; });
+
+    if (!reducedMotion) document.addEventListener('pointermove', event => { if (Math.random() > .78) { const pixel = document.createElement('i'); pixel.className = 'cursor-pixel'; pixel.style.left = `${event.clientX}px`; pixel.style.top = `${event.clientY}px`; document.body.append(pixel); setTimeout(() => pixel.remove(), 600); } });
+  </script>
+</body>
+</html>
